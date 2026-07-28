@@ -14,7 +14,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/arungupta258/",
   github: "https://github.com/Arun11209",
   instagram: "https://instagram.com/",
-  leetcode: "https://leetcode.com/",
+  leetcode: "https://leetcode.com/u/Arun_0001/",
   githubUsername: "Arun11209",
   resumeUrl: "/resume/Arun-Gupta-Resume.pdf",
   summary:

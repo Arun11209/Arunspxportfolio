@@ -6,7 +6,7 @@ import { profile } from "@/data/profile";
 
 // Rendered via the public github-readme-stats service — no backend of our
 // own required, and it reflects the real, live GitHub profile.
-const base = "https://github-readme-stats.vercel.app/api";
+const base = "https://github-readme-stats-nine-sage-36.vercel.app/api";
 
 function StatImage({ src, alt, ratio = "16/9" }) {
   const [loaded, setLoaded] = useState(false);
