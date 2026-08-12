@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
+import { motion } from "framer-motion";
 import { FiSearch } from "react-icons/fi";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
@@ -22,6 +22,10 @@ export default function Projects() {
       return matchesCategory && matchesQuery;
     });
   }, [category, query]);
+
+  // Scroll speed scales with how many cards there are so it never feels
+  // too fast (few cards) or too slow (many cards).
+  const duration = `${Math.max(filtered.length * 6, 18)}s`;
 
   return (
     <section id="projects" className="relative py-24 md:py-32">
@@ -67,30 +71,33 @@ export default function Projects() {
             />
           </div>
         </Reveal>
-
-        <LayoutGroup>
-          <motion.div layout className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            <AnimatePresence mode="popLayout">
-              {filtered.map((project, i) => (
-                <motion.div
-                  key={project.id}
-                  layout
-                  initial={{ opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.4, delay: i * 0.04 }}
-                >
-                  <ProjectCard project={project} onOpenCaseStudy={setActiveProject} />
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
-        </LayoutGroup>
-
-        {filtered.length === 0 && (
-          <p className="py-16 text-center text-sm text-current/50">No projects match that search — try a different term or filter.</p>
-        )}
       </div>
+
+      {filtered.length === 0 ? (
+        <p className="container-page py-16 text-center text-sm text-current/50">
+          No projects match that search — try a different term or filter.
+        </p>
+      ) : (
+        <Reveal
+          direction="fade"
+          className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
+        >
+          {/* Cards are rendered twice back-to-back so the marquee loop is
+              seamless (translateX(-50%) always lands exactly on the second
+              copy, whatever the filtered count is). Hover pauses it via the
+              animation-play-state override below. */}
+          <div
+            className="flex w-max gap-6 px-6 animate-marquee hover:[animation-play-state:paused]"
+            style={{ animationDuration: duration }}
+          >
+            {[...filtered, ...filtered].map((project, i) => (
+              <div key={`${project.id}-${i}`} className="w-[320px] shrink-0 sm:w-[380px]">
+                <ProjectCard project={project} onOpenCaseStudy={setActiveProject} />
+              </div>
+            ))}
+          </div>
+        </Reveal>
+      )}
 
       <ProjectModal project={activeProject} onClose={() => setActiveProject(null)} />
     </section>

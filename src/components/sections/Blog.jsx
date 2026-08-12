@@ -6,6 +6,8 @@ import Badge from "@/components/ui/Badge";
 import { posts } from "@/data/blog";
 
 export default function Blog() {
+  const duration = `${Math.max(posts.length * 8, 24)}s`;
+
   return (
     <section id="blog" className="relative py-24 md:py-32">
       <div className="container-page">
@@ -15,11 +17,21 @@ export default function Blog() {
           title="Notes on building & learning in public."
           description="Short write-ups on whatever I was deep in that month — mostly ML internals and full-stack decisions."
         />
+      </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {posts.map((post, i) => (
-            <Reveal key={post.id} delay={i * 0.08}>
-              <GlassCard className="group flex h-full flex-col p-0" tilt={false} as="article">
+      <Reveal
+        direction="fade"
+        className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
+      >
+        {/* Posts rendered twice for a seamless loop — see Projects.jsx for
+            the same pattern with more detail in the comments. */}
+        <div
+          className="flex w-max gap-6 px-6 animate-marquee hover:[animation-play-state:paused]"
+          style={{ animationDuration: duration }}
+        >
+          {[...posts, ...posts].map((post, i) => (
+            <article key={`${post.id}-${i}`} className="w-[300px] shrink-0 sm:w-[340px]">
+              <GlassCard className="group flex h-full flex-col p-0" tilt={false}>
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <img
                     src={post.image}
@@ -46,10 +58,10 @@ export default function Blog() {
                   </span>
                 </div>
               </GlassCard>
-            </Reveal>
+            </article>
           ))}
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
