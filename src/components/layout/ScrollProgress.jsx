@@ -6,7 +6,7 @@ export default function ScrollProgress() {
 
   return (
     <motion.div
-      className="fixed top-0 left-0 right-0 z-[90] h-[3px] origin-left bg-gradient-to-r from-[var(--color-accent-blue)] via-[var(--color-accent-violet)] to-[var(--color-accent-cyan)]"
+      className="fixed top-0 left-0 right-0 z-[90] h-[3px] origin-left bg-[var(--color-accent)]"
       style={{ scaleX }}
     />
   );

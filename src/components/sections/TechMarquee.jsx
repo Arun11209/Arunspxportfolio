@@ -5,7 +5,7 @@ export default function TechMarquee() {
 
   return (
     <div className="relative overflow-hidden border-y border-current/10 py-5 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-      <div className="flex w-max animate-marquee gap-10">
+      <div className="flex w-max animate-marquee gap-10 hover:[animation-play-state:paused]">
         {items.map((tech, i) => (
           <span
             key={`${tech}-${i}`}

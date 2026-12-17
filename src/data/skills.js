@@ -1,39 +1,28 @@
-// Icon values are string keys resolved against the iconMap defined in
-// src/lib/iconMap.js — keeps this file framework-agnostic plain data.
+// Skills grouped for a marketing-first portfolio. Icon values are string
+// keys resolved against src/lib/iconMap.jsx. No fake proficiency %.
 
 export const skillGroups = [
   {
-    id: "languages",
-    title: "Languages",
+    id: "web-development",
+    title: "Web Development",
     items: [
-      { name: "Java", icon: "FaJava" },
-      { name: "Python", icon: "SiPython" },
-      { name: "C", icon: "SiC" },
-      { name: "SQL", icon: "TbSql" },
+      { name: "HTML", icon: "FaHtml5" },
+      { name: "CSS", icon: "FaCss3Alt" },
       { name: "JavaScript", icon: "SiJavascript" },
-      { name: "HTML5", icon: "FaHtml5" },
-      { name: "CSS3", icon: "FaCss3Alt" },
-    ],
-  },
-  {
-    id: "frameworks",
-    title: "Frameworks & Libraries",
-    items: [
       { name: "React.js", icon: "FaReact" },
       { name: "Node.js", icon: "FaNodeJs" },
       { name: "Express.js", icon: "SiExpress" },
-      { name: "Tailwind CSS", icon: "SiTailwindcss" },
-      { name: "TensorFlow", icon: "SiTensorflow" },
-      { name: "Spring Boot", icon: "SiSpringboot" },
+      { name: "TailwindCSS", icon: "SiTailwindcss" },
     ],
   },
   {
-    id: "databases",
-    title: "Databases",
+    id: "analytics",
+    title: "Analytics & Productivity",
     items: [
-      { name: "MongoDB", icon: "SiMongodb" },
-      { name: "MySQL", icon: "SiMysql" },
-      { name: "PostgreSQL", icon: "SiPostgresql" },
+      { name: "Excel", icon: "FaFileExcel" },
+      { name: "Power BI", icon: "FaChartPie" },
+      { name: "Python", icon: "SiPython" },
+      { name: "SQL", icon: "TbSql" },
     ],
   },
   {
@@ -45,28 +34,55 @@ export const skillGroups = [
       { name: "VS Code", icon: "VscVscode" },
       { name: "Jupyter Notebook", icon: "SiJupyter" },
       { name: "Google Colab", icon: "SiGooglecolab" },
-      { name: "Power BI", icon: "FaChartPie" },
-      { name: "Excel", icon: "FaFileExcel" },
-      { name: "Docker", icon: "FaDocker" },
+    ],
+  },
+  {
+    id: "digital-marketing",
+    title: "Digital Marketing",
+    items: [
+      { name: "SEO", icon: "FiSearch" },
+      { name: "On-Page SEO", icon: "FiFileText" },
+      { name: "Keyword Research", icon: "FiKey" },
+      { name: "Content Marketing", icon: "FiEdit3" },
+      { name: "Google Ads / PPC", icon: "SiGoogleads" },
+      { name: "Social Media Marketing", icon: "FiShare2" },
     ],
   },
 ];
 
-// Flat marquee strip — a broader "toolbox" view for the scrolling band.
+// Scrolling toolbox band
 export const techMarquee = [
-  "React", "Node.js", "Python", "JavaScript", "Express", "MongoDB", "SQL",
-  "TensorFlow", "Git", "GitHub", "Docker", "Tailwind CSS", "Power BI",
-  "PostgreSQL", "MySQL", "VS Code",
+  "HTML", "CSS", "JavaScript","Node.js", "Express.js",
+  "React.js", "On-Page SEO", "Keyword Research", "Analytics", "Power BI",
+  "Campaign Planning", "UX & Conversion", "Competitor Analysis", "SEO", "Google Ads", "Content Strategy", "Social Media", "Brand Positioning"
 ];
 
-// Radar chart — self-rated proficiency across broad domains (0-100).
-export const skillRadar = [
-  { subject: "Frontend", value: 88 },
-  { subject: "Backend", value: 80 },
-  { subject: "Data Science / ML", value: 82 },
-  { subject: "Databases", value: 78 },
-  { subject: "DevOps & Tools", value: 72 },
-  { subject: "Problem Solving", value: 90 },
+export const nonTechnicalSkills = [
+  "Problem-Solving",
+  "Critical Thinking",
+  "Adaptability",
+  "Communication",
+  "Creativity",
 ];
 
-export const nonTechnicalSkills = ["Problem Solving", "Critical Thinking", "Adaptability", "Communication"];
+// Certifications — from resume
+export const certifications = [
+  {
+    title: "Complete Digital Marketing 2025: SEO, Ads, Social and More",
+    org: "Udemy",
+    points: [
+      "Practical SEO, Google Ads (PPC) and social media marketing",
+      "Campaign planning for Facebook, Instagram and LinkedIn",
+      "Keyword research, search visibility and social promotion",
+    ],
+  },
+  {
+    title: "Ultimate Microsoft Office: Excel, Word, PowerPoint & Access",
+    org: "Udemy",
+    points: [
+      "Automated reports and dashboards with PivotTables, charts and formulas",
+      "Word formatting and mail merge",
+      "Presentations with transitions and animation",
+    ],
+  },
+];

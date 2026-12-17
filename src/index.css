@@ -1,120 +1,89 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------ */
-/* Design tokens — derived from the ARUN SPX007 mark: a cool, deep-space
-   navy field with an electric blue → violet → cyan accent ramp, run
-   through Space Grotesk (display), Inter (body) and JetBrains Mono
-   (data / code / command-menu) type.                                  */
+/* Design tokens — editorial system for Arun Gupta's digital-marketing
+   portfolio. A warm CREAM canvas, OFF-BLACK ink and a single BURNT
+   ORANGE accent, used on a disciplined 60 / 30 / 10 ratio:
+     60% cream canvas · 30% off-black contrast · 10% orange accent.
+   Type: Space Grotesk (display), Inter (body), JetBrains Mono (labels). */
 /* ------------------------------------------------------------------ */
 @theme {
   --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  --color-void: #050816;
-  --color-surface: #0a1024;
-  --color-elevated: #0f172a;
-  --color-line: #1e293b;
+  /* Core palette */
+  --color-cream: #f4f0e6;      /* dominant canvas */
+  --color-cream-deep: #ece7d8; /* secondary cream surface */
+  --color-ink: #171717;        /* off-black */
+  --color-ink-soft: #2b2b2b;   /* elevated off-black surface */
+  --color-ink-mute: #5a5750;   /* muted ink for secondary text on cream */
+  --color-accent: #d96c3f;     /* burnt orange — the 10% */
+  --color-accent-deep: #c25a30;
+  --color-accent-soft: #e79a76;
 
-  --color-void-light: #ffffff;
-  --color-surface-light: #f6f7fb;
-  --color-elevated-light: #eef1f8;
-  --color-line-light: #e2e6f0;
+  /* Hairlines */
+  --line-on-cream: rgba(23, 23, 23, 0.15);
+  --line-on-ink: rgba(244, 240, 230, 0.16);
 
-  --color-accent-blue: #3b82f6;
-  --color-accent-violet: #8b5cf6;
-  --color-accent-cyan: #22d3ee;
-
-  --animate-orbit: orbit 14s linear infinite;
-  --animate-orbit-reverse: orbit-reverse 18s linear infinite;
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-float-slow: float 9s ease-in-out infinite;
-  --animate-marquee: marquee 32s linear infinite;
-  --animate-aurora: aurora 22s ease-in-out infinite;
-  --animate-blink: blink 1s step-end infinite;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-blink: blink 1.05s step-end infinite;
 
   --breakpoint-xs: 420px;
 }
 
-@keyframes orbit {
-  from { transform: rotate(0deg) translateX(var(--r, 140px)) rotate(0deg); }
-  to { transform: rotate(360deg) translateX(var(--r, 140px)) rotate(-360deg); }
-}
-@keyframes orbit-reverse {
-  from { transform: rotate(360deg) translateX(var(--r, 180px)) rotate(-360deg); }
-  to { transform: rotate(0deg) translateX(var(--r, 180px)) rotate(0deg); }
-}
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-16px); }
-}
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
-@keyframes aurora {
-  0%, 100% { transform: translate(0%, 0%) rotate(0deg) scale(1); }
-  33% { transform: translate(4%, -6%) rotate(8deg) scale(1.08); }
-  66% { transform: translate(-6%, 4%) rotate(-6deg) scale(0.96); }
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-14px); }
 }
-@keyframes blink {
-  50% { opacity: 0; }
-}
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
 
 /* ------------------------------------------------------------------ */
 /* Base                                                                 */
 /* ------------------------------------------------------------------ */
 html {
   scroll-behavior: auto;
-  color-scheme: dark;
   overflow-x: hidden;
+  color-scheme: light;
 }
-html.light { color-scheme: light; }
 
 body {
   font-family: var(--font-body);
-  background-color: var(--color-void);
-  color: #e6e9f5;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   overflow-x: hidden;
-  transition: background-color 0.5s ease, color 0.5s ease;
 }
 
-html.light body {
-  background-color: var(--color-void-light);
-  color: #131a2c;
-}
-
-::selection {
-  background: var(--color-accent-violet);
-  color: white;
-}
+::selection { background: var(--color-accent); color: #fff; }
 
 /* Scrollbar */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-track { background: var(--color-cream-deep); }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(var(--color-accent-blue), var(--color-accent-violet));
+  background: var(--color-ink);
   border-radius: 999px;
-  border: 2px solid var(--color-void);
+  border: 2px solid var(--color-cream-deep);
 }
-html.light ::-webkit-scrollbar-thumb { border-color: var(--color-void-light); }
 
-/* Focus visibility (accessibility) */
 :focus-visible {
-  outline: 2px solid var(--color-accent-cyan);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
-/* Hide native cursor only where the custom cursor is active (desktop, fine pointer) */
+/* Custom cursor only on fine-pointer desktop */
 @media (min-width: 1024px) and (pointer: fine) {
-  .cursor-active, .cursor-active * {
-    cursor: none !important;
-  }
+  .cursor-active, .cursor-active * { cursor: none !important; }
 }
 
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -125,72 +94,70 @@ html.light ::-webkit-scrollbar-thumb { border-color: var(--color-void-light); }
 }
 
 /* ------------------------------------------------------------------ */
-/* Reusable utility layers                                            */
+/* Surfaces — the 60/30/10 building blocks                             */
 /* ------------------------------------------------------------------ */
-@utility glass {
-  background: color-mix(in srgb, var(--color-elevated) 55%, transparent);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border: 1px solid color-mix(in srgb, #94a3b8 18%, transparent);
+@utility surface-cream {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
 }
-html.light .glass {
-  background: color-mix(in srgb, #ffffff 65%, transparent);
-  border: 1px solid color-mix(in srgb, #0f172a 8%, transparent);
+@utility surface-cream-deep {
+  background-color: var(--color-cream-deep);
+  color: var(--color-ink);
 }
-
-@utility text-gradient {
-  background-image: linear-gradient(100deg, var(--color-accent-blue), var(--color-accent-violet) 55%, var(--color-accent-cyan));
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+@utility surface-ink {
+  background-color: var(--color-ink);
+  color: var(--color-cream);
 }
 
-@utility noise-layer {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode: overlay;
+/* Cards: flat, editorial, hairline borders — no heavy shadow/gradient */
+@utility card-cream {
+  background-color: var(--color-cream);
+  border: 1px solid var(--line-on-cream);
+}
+@utility card-ink {
+  background-color: var(--color-ink-soft);
+  border: 1px solid var(--line-on-ink);
 }
 
+@utility hairline-cream { border-color: var(--line-on-cream); }
+@utility hairline-ink { border-color: var(--line-on-ink); }
+
+@utility text-accent { color: var(--color-accent); }
+
+/* ------------------------------------------------------------------ */
+/* Layout helpers                                                       */
+/* ------------------------------------------------------------------ */
 @utility container-page {
   width: 100%;
   max-width: 1280px;
   margin-inline: auto;
-  padding-inline: 1.5rem;
+  padding-inline: 1.25rem;
 }
-@media (min-width: 640px) {
-  .container-page { padding-inline: 2rem; }
-}
-@media (min-width: 1024px) {
-  .container-page { padding-inline: 3rem; }
-}
+@media (min-width: 640px) { .container-page { padding-inline: 2rem; } }
+@media (min-width: 1024px) { .container-page { padding-inline: 3rem; } }
 
 @utility eyebrow {
   font-family: var(--font-mono);
-  letter-spacing: 0.22em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 500;
 }
 
-/* Lenis smooth-scroll helper classes */
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto; }
-.lenis.lenis-stopped { overflow: hidden; }
-
-/* Swiper pagination — themed to match the glass/gradient system */
-.testimonial-pagination .swiper-pagination-bullet {
-  width: 8px;
-  height: 8px;
-  background: currentColor;
-  opacity: 0.25;
-  transition: all 0.3s ease;
+/* Fine grain — gives the cream an editorial paper feel */
+@utility grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.testimonial-pagination .swiper-pagination-bullet-active {
-  opacity: 1;
-  width: 22px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--color-accent-blue), var(--color-accent-violet));
+
+/* Display headline helper */
+@utility display-xl {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
 }

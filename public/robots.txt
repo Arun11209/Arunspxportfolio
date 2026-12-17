@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://arungupta.dev/sitemap.xml
+Sitemap: https://arunspx007portfolio.netlify.app/sitemap.xml

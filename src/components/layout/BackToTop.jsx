@@ -14,7 +14,7 @@ export default function BackToTop() {
   }, []);
 
   function scrollTop() {
-    if (window.__lenis) window.__lenis.scrollTo(0, { duration: 1.2 });
+    if (window.__lenis) window.__lenis.scrollTo(0, { duration: 1.1 });
     else window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -28,7 +28,7 @@ export default function BackToTop() {
           onClick={scrollTop}
           data-cursor="link"
           aria-label="Back to top"
-          className="glass fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full text-current shadow-lg lg:bottom-8 lg:right-8"
+          className="fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--color-ink)] text-[var(--color-cream)] transition-colors hover:bg-[var(--color-accent)] lg:bottom-8 lg:right-8"
         >
           <FiArrowUp className="text-lg" />
         </motion.button>

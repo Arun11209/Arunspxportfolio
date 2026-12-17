@@ -1,33 +1,51 @@
-// Sourced directly from Arun Gupta's resume — single source of truth
-// for identity, contact and social details used across the site.
+// Single source of truth for identity, contact and positioning.
+// Sourced directly from Arun Gupta's resume — no invented claims.
 
 export const profile = {
   name: "Arun Gupta",
-  handle: "ARUN SPX007",
-  taglineWords: ["Full Stack Developer", "AI Engineer", "Data Analyst", "Problem Solver"],
-  bootLine: "BUILD | CREATE | AUTOMATE",
-  footerLine: "CODE • DESIGN • SOLVE • IMPACT",
-  location: "Mainpuri, Uttar Pradesh, India",
+  initials: "AG",
+
+  // Positioning — marketing-first, technology as the competitive edge.
+  role: "Web Development & Digital Marketing Professional",
+  heroLines: ["Web Development.", "Digital Marketing.", "Growth Strategy."],
+  heroSupport:
+    "I help businesses grow by combining marketing strategy with the ability to build and optimise the websites that campaigns run on.",
+
+  summary:
+    "Web Development and Digital Marketing professional with hands-on experience across website development and optimisation, SEO, social media marketing, content creation and digital campaign support — pairing marketing strategy with the ability to build and improve the websites that campaigns run on.",
+
+  shortBio:
+    "I work at the seam between web development and digital marketing: planning content and campaigns on one side, and building and optimising the websites they live on, on the other. That combination lets me improve visibility and user experience end to end, rather than handing work off at every step.",
+
+  // Contact — verified from resume / existing portfolio
   email: "guptaanmol258@gmail.com",
   phone: "+91 6397199277",
   whatsappNumber: "916397199277",
+  location: "Mainpuri, Uttar Pradesh, India",
+
+  // Social — verified existing profiles only
   linkedin: "https://www.linkedin.com/in/arungupta258/",
   github: "https://github.com/Arun11209",
-  instagram: "https://instagram.com/",
-  leetcode: "https://leetcode.com/u/Arun_0001/",
   githubUsername: "Arun11209",
-  resumeUrl: "/resume/Arun-Gupta-Resume.pdf",
-  summary:
-    "Aspiring tech professional skilled in full-stack development and data science, with hands-on experience building scalable web applications using React.js and backend technologies, and applying machine learning, statistical analysis, and data visualization to derive insight using Python, SQL, Power BI and Excel.",
-  shortBio:
-    "I'm a final-year Computer Applications (Data Science) student who enjoys the seam between shipping real products and reading data closely enough to trust it. Most days that means a React front end in one tab and a Jupyter notebook in the other.",
-  currentRole: "Data Science Student & Full-Stack Developer",
-  currentOrg: "GLA University, Mathura",
-  availability: "Open to Full-Stack, AI/ML & Data Analyst roles",
+
+  // Resume
+  resumeUrl: "/resume/Arun_Gupta_Resume.pdf",
+  resumeFileName: "Arun-Gupta-Resume.pdf",
+
+  availability: "Open to Web Development, Digital Marketing & Growth Strategy roles",
+  footerLine: "STRATEGY · CONTENT · SEO · GROWTH",
 };
 
-export const personalDetails = {
-  dob: "31 May 2005",
-  languages: ["Hindi", "English"],
-  interests: ["Chess", "Competitive Coding", "System Design", "Data Storytelling"],
-};
+export const expertise = [
+  "Web Development",
+  "Website UX & Conversion",
+  "Digital Marketing Strategy",
+  "SEO & Organic Growth",
+  "Social Media Marketing",
+  "Content Strategy & Storytelling",
+  "Brand Building & Positioning",
+  "Website Development & Optimisation",
+  "Google Ads / PPC",
+  "Competitor Analysis",
+  "Analytics & Reporting",
+];

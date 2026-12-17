@@ -1,251 +1,178 @@
-// `featured: true` projects are the three verified, resume-backed builds.
-// The remainder are realistic showcase projects rounding out the
-// category breadth (filterable by `category`), using Unsplash imagery
-// as placeholders per the brief until real screenshots are supplied.
+// Central project data. Add a new project by appending an object here and
+// (optionally) dropping a cover image in /public/assets/covers — if no image
+// is supplied, an on-brand generated CoverArt is used automatically.
+//
+// Supported fields (all optional except id, slug, title, category):
+//   id, slug, title, category, description, objective, strategy, execution,
+//   deliverables[], tools[], platforms[], thumbnail, coverImage,
+//   galleryImages[], videoUrl, videoThumbnail, publishedDate, featured,
+//   metrics[], liveUrl, tags[]
+//
+// NOTE: No performance metrics are claimed where they aren't documented.
+// Leave `metrics` empty and use objective / strategy / execution instead.
 
-export const projectCategories = ["All", "Full Stack", "AI / ML", "Data Analytics", "Frontend"];
+export const projectCategories = [
+  "All Work",
+  "Website Development",
+  "Digital Marketing",
+  "Social Media",
+  "Video & Reels",
+  "SEO & Content",
+  "Marketing Projects",
+];
 
 export const projects = [
   {
-    id: "p1",
-    slug: "sentiment-analysis-app",
-    title: "Sentiment Analysis Web Application",
-    category: "AI / ML",
+    id: "pr-tiri-brand-film",
+    slug: "tiri-systems-brand-film",
+    title: "TIRI Systems — Product Brand Film",
+    category: "Video & Reels",
     featured: true,
-    image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1400&auto=format&fit=crop",
     description:
-      "An NLP tool that classifies the emotional tone of free-text input in real time, with a Flask inference API and a Chart.js dashboard for visualizing sentiment distribution.",
-    longDescription:
-      "Built to make sentiment scoring approachable for non-technical reviewers. The Flask backend exposes a REST endpoint that runs text through a custom preprocessing pipeline — tokenization, stop-word removal, and normalization — before scoring it with NLTK-driven and custom-trained classifiers. The React-free vanilla JS front end keeps the interaction snappy: type or paste text, get an instant polarity score and a live-updating chart.",
-    tech: ["Python", "Flask", "NLTK", "JavaScript", "Chart.js", "HTML", "CSS"],
-    features: [
-      "RESTful inference API built with Flask",
-      "Custom NLP preprocessing pipeline (tokenize, clean, normalize)",
-      "Real-time sentiment visualization with Chart.js",
-      "Responsive, dependency-light vanilla JS front end",
+      "A short brand film produced as part of TIRI Systems' product marketing — concept, creative direction and edit aligned to the brand.",
+    objective:
+      "Present TIRI Systems' product in a concise, on-brand video suitable for social and website use.",
+    strategy:
+      "Keep the edit tight and product-led: a clear hook, the product in focus, and brand identity preserved throughout rather than overlaid with heavy effects.",
+    execution:
+      "Handled creative direction and assembly of the footage into a finished 16:9 cut, maintaining the original TIRI Systems branding and product appearance.",
+    deliverables: [
+      "Finished 16:9 brand film",
+      "Social-ready creative direction",
+      "On-brand edit preserving product identity",
     ],
-    links: { live: "#", github: "https://github.com/Arun11209", caseStudy: true },
-    year: "2024",
+    tools: ["Video Editing", "Creative Direction"],
+    platforms: ["Instagram", "Website", "LinkedIn"],
+    videoUrl: "/assets/videos/tiri-brand-film.mp4",
+    aspectRatio: "16:9",
+    publishedDate: "2026",
+    tags: ["Branding", "Product Video", "Creative Strategy"],
   },
   {
-    id: "p2",
-    slug: "blog-cms-appwrite",
-    title: "Blog CMS",
-    category: "Full Stack",
+    id: "pr-tiri-digital",
+    slug: "tiri-systems-digital-marketing",
+    title: "TIRI Systems — Website & Digital Marketing",
+    category: "Digital Marketing",
     featured: true,
-    image:
-      "https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=1400&auto=format&fit=crop",
     description:
-      "A full-featured blogging platform with authentication, role-based access, and real-time content sync, built on React, TailwindCSS and Appwrite.",
-    longDescription:
-      "A content platform designed to feel instant. Appwrite handles auth, the document database, and file storage, while its real-time APIs push content updates to every open client without a manual refresh. Editors get full CRUD over posts with role-gated publishing, and the whole thing was tuned for mobile responsiveness and search visibility from the first commit.",
-    tech: ["React.js", "TailwindCSS", "Appwrite", "JavaScript"],
-    features: [
-      "Email/password sign-up & login via Appwrite Auth",
-      "Full blog CRUD with role-based access control",
-      "Real-time content sync across open sessions",
-      "SEO-conscious, mobile-first responsive layout",
+      "Ongoing website optimisation, SEO and social media work for TIRI Systems — combining development and marketing in one role.",
+    objective:
+      "Improve TIRI Systems' online visibility and engagement by optimising the website and running coordinated SEO and social content.",
+    strategy:
+      "Treat the website and social channels as one funnel: optimise on-page SEO and site structure, then feed consistent, brand-aligned content and campaigns into the channels that bring people back to it.",
+    execution:
+      "Maintain and optimise the website, run on-page SEO (meta titles/descriptions, keyword and content optimisation), plan and create social content for LinkedIn and Instagram, support Google Ads campaign planning and monitor performance.",
+    deliverables: [
+      "On-page SEO improvements (titles, meta descriptions, content)",
+      "Social content for LinkedIn & Instagram",
+      "Marketing creatives and captions",
+      "Google Ads / PPC campaign support",
+      "Performance monitoring with available analytics",
     ],
-    links: { live: "#", github: "https://github.com/Arun11209", caseStudy: true },
-    year: "2024",
+    tools: ["SEO", "Google Ads", "Analytics", "HTML/CSS/JS"],
+    platforms: ["Website", "LinkedIn", "Instagram"],
+    publishedDate: "2026",
+    tags: ["SEO", "Social Media", "Campaign Support"],
   },
   {
-    id: "p3",
-    slug: "cross-attention-model",
-    title: "Cross-Attention Deep Learning Model",
-    category: "AI / ML",
+    id: "pr-webninjaz-frontend",
+    slug: "webninjaz-frontend-development",
+    title: "Webninjaz Technology — Responsive Frontend Development",
+    category: "Website Development",
     featured: true,
-    image:
-      "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1400&auto=format&fit=crop",
     description:
-      "A custom Cross-Attention layer implemented in TensorFlow/Keras for context-aware feature learning, built from Query–Key–Value projections up.",
-    longDescription:
-      "A from-scratch implementation of a Transformer-style cross-attention block. The layer builds and optimizes Query–Key–Value projections with dropout for efficient, numerically stable attention computation, and resolves the trickier parts of custom Keras layers — serialization, config round-tripping, and reproducible training — so the model saves, loads and deploys cleanly.",
-    tech: ["Python", "TensorFlow", "Keras", "Transformers"],
-    features: [
-      "Custom Cross-Attention layer with QKV projections",
-      "Dropout-regularized attention for stability",
-      "Solved custom-layer serialization & compatibility issues",
-      "Reproducible training and deployment pipeline",
+      "Front-end development during my internship at Webninjaz Technology — building responsive, user-friendly interfaces in React.js alongside the development team.",
+    objective:
+      "Contribute production front-end work to the team's websites and web applications, with a focus on responsiveness and usability.",
+    strategy:
+      "Build mobile-first and component-first: reusable React components, layouts that adapt cleanly across screen sizes, and small, reviewable changes through a Git workflow.",
+    execution:
+      "Worked on front-end development using React.js, HTML, CSS and JavaScript; assisted in developing responsive websites and web applications; collaborated with the development team to implement features and resolve technical issues; and used Git and GitHub for version control and repository management.",
+    deliverables: [
+      "Responsive front-end interfaces",
+      "React.js components and pages",
+      "Feature implementation and bug fixes",
+      "Improved responsiveness and user experience",
     ],
-    links: { live: "#", github: "https://github.com/Arun11209", caseStudy: true },
-    year: "2025",
+    tools: ["React.js", "HTML", "CSS", "JavaScript", "Git", "GitHub"],
+    platforms: ["Website", "Web Applications"],
+    publishedDate: "2025 – 2026",
+    tags: ["React.js", "Responsive Design", "Frontend"],
   },
   {
-    id: "p4",
-    slug: "glow-makeup-studio",
-    title: "Glow Makeup Studio — Booking Website",
-    category: "Frontend",
-    featured: false,
-    image:
-      "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?q=80&w=1400&auto=format&fit=crop",
+    id: "pr-seo-business-site",
+    slug: "seo-optimized-business-website",
+    title: "SEO-Optimised Business Website",
+    category: "SEO & Content",
+    featured: true,
     description:
-      "A soft, editorial booking site for a makeup studio — service menus, a portfolio gallery, and an appointment enquiry flow, design-led by anjalimakeupstudio.netlify.app.",
-    longDescription:
-      "A design-inspired rebuild exploring warm, editorial layouts outside my usual dark-UI comfort zone: large portrait imagery, a soft blush palette, and a service menu that reads like a lookbook. The enquiry form collects preferred service, date and contact details, ready to wire into any booking backend.",
-    tech: ["React.js", "TailwindCSS", "Framer Motion"],
-    features: [
-      "Editorial hero with large portrait photography",
-      "Filterable service & pricing menu",
-      "Instagram-style portfolio gallery with lightbox",
-      "Appointment enquiry form with validation",
+      "A responsive business website built and optimised for search visibility and usability from the ground up.",
+    objective:
+      "Build a fast, responsive business website whose structure and content support search-engine visibility and a clean user experience.",
+    strategy:
+      "Bake SEO into the build rather than bolt it on: a clean page structure, optimised titles and meta descriptions, sensible headings and URLs, and content written for both readers and search engines.",
+    execution:
+      "Developed and maintained the site in HTML, CSS and JavaScript; implemented on-page SEO across titles, meta descriptions, headings, URLs and keyword placement; and tuned layouts for mobile responsiveness, usability and faster navigation.",
+    deliverables: [
+      "Responsive business website",
+      "On-page SEO implementation",
+      "Improved content structure & readability",
+      "Mobile-optimised layouts",
     ],
-    links: { live: "https://anjalimakeupstudio.netlify.app/", github: "#", caseStudy: false },
-    year: "2024",
+    tools: ["HTML", "CSS", "JavaScript", "SEO"],
+    platforms: ["Website"],
+    tags: ["SEO", "Web Development", "On-Page"],
   },
   {
-    id: "p5",
-    slug: "ai-chat-application",
-    title: "AI Chat Application",
-    category: "AI / ML",
+    id: "pr-blog-platform",
+    slug: "business-blog-content-platform",
+    title: "Business Blog & Content Platform",
+    category: "Website Development",
     featured: false,
-    image:
-      "https://images.unsplash.com/photo-1531746790731-6c087fecd65a?q=80&w=1400&auto=format&fit=crop",
     description:
-      "A streaming AI chat interface with conversation history, markdown rendering and prompt templates for common tasks.",
-    longDescription:
-      "A chat UI built around a token-streaming response pattern, with persisted conversation threads, markdown + code-block rendering, and a small library of reusable prompt templates for summarizing, rewriting and explaining text.",
-    tech: ["React.js", "Node.js", "Express.js", "TailwindCSS"],
-    features: [
-      "Streaming responses with a typing indicator",
-      "Threaded conversation history",
-      "Markdown & syntax-highlighted code rendering",
-      "Reusable prompt template library",
+      "A responsive blog and content platform with authentication, role-based access and SEO-friendly structure, built on React and Appwrite.",
+    objective:
+      "Give a business a self-serve platform to publish and manage content that is both easy to run and easy for search engines to read.",
+    strategy:
+      "Combine a clean React/Tailwind front end with Appwrite for auth, database and storage, and structure every post around SEO-friendly headings and keywords so published content works as organic reach.",
+    execution:
+      "Built the platform in React.js and TailwindCSS; integrated Appwrite for authentication, database and content storage; implemented full blog CRUD with role-based access; and structured content with SEO-friendly headings, keywords and page structure.",
+    deliverables: [
+      "React + TailwindCSS content platform",
+      "Appwrite auth, database & storage",
+      "Blog CRUD with role-based access control",
+      "SEO-friendly content structure",
+      "Mobile-optimised reading experience",
     ],
-    links: { live: "#", github: "#", caseStudy: false },
-    year: "2024",
+    tools: ["React.js", "TailwindCSS", "Appwrite", "SEO"],
+    platforms: ["Website"],
+    tags: ["Full Stack", "Content", "SEO"],
   },
   {
-    id: "p6",
-    slug: "ecommerce-website",
-    title: "E-Commerce Website",
-    category: "Full Stack",
+    id: "pr-dm-campaign",
+    slug: "digital-marketing-campaign-project",
+    title: "Digital Marketing Campaign Project",
+    category: "Marketing Projects",
     featured: false,
-    image:
-      "https://images.unsplash.com/photo-1472851294608-062f824d29cc?q=80&w=1400&auto=format&fit=crop",
     description:
-      "A storefront with product filtering, a persistent cart, and a mock multi-step checkout, built for performance on low-end mobile.",
-    longDescription:
-      "Focused on the fundamentals that make storefronts feel fast: memoized filtering, optimistic cart updates, and a lightweight multi-step checkout flow with client-side validation at every step.",
-    tech: ["React.js", "Node.js", "MongoDB", "TailwindCSS"],
-    features: [
-      "Category, price & rating filtering",
-      "Persistent cart with optimistic updates",
-      "Multi-step checkout with validation",
-      "Responsive product grid with lazy-loaded images",
+      "An end-to-end digital campaign planned across search and social, from audience and keyword research through to content and measurement.",
+    objective:
+      "Plan and run digital marketing campaigns across search and social channels tied to a target audience and clear business objectives.",
+    strategy:
+      "Start from the audience and objective, research the keywords that match intent, then create channel-specific content for search and social and read the results back to improve the next round.",
+    execution:
+      "Planned campaigns across search and social; performed keyword research for SEO and paid ads; created promotional content and copy for LinkedIn, Instagram and Facebook; applied SEO, PPC and social concepts to improve visibility and engagement; and used performance data and basic reporting to evaluate effectiveness.",
+    deliverables: [
+      "Cross-channel campaign plan",
+      "Keyword research for SEO & PPC",
+      "Social copy for LinkedIn, Instagram & Facebook",
+      "Performance evaluation & reporting",
     ],
-    links: { live: "#", github: "#", caseStudy: false },
-    year: "2023",
-  },
-  {
-    id: "p7",
-    slug: "hospital-management-system",
-    title: "Hospital Management System",
-    category: "Full Stack",
-    featured: false,
-    image:
-      "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=1400&auto=format&fit=crop",
-    description:
-      "An admin dashboard for managing patient records, appointment scheduling, and department-wise bed availability.",
-    longDescription:
-      "A back-office system prioritizing clarity for busy front-desk staff: a calendar-driven appointment scheduler, a searchable patient registry, and a live bed-availability board segmented by department.",
-    tech: ["React.js", "Express.js", "MongoDB", "Node.js"],
-    features: [
-      "Patient registry with fast search & filters",
-      "Appointment scheduling with conflict checks",
-      "Department-wise bed availability board",
-      "Role-based staff/admin views",
-    ],
-    links: { live: "#", github: "#", caseStudy: false },
-    year: "2023",
-  },
-  {
-    id: "p8",
-    slug: "weather-dashboard",
-    title: "Weather Dashboard",
-    category: "Frontend",
-    featured: false,
-    image:
-      "https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?q=80&w=1400&auto=format&fit=crop",
-    description:
-      "A geolocation-aware weather dashboard with animated conditions, a 7-day forecast, and saved-city comparisons.",
-    longDescription:
-      "Pulls live conditions for the user's geolocation on load, with animated weather glyphs that shift with time-of-day, plus a 7-day outlook and the ability to pin and compare multiple saved cities side by side.",
-    tech: ["React.js", "TailwindCSS", "Chart.js"],
-    features: [
-      "Geolocation-based current conditions",
-      "Animated, time-of-day aware weather icons",
-      "7-day forecast with temperature trend chart",
-      "Saved-city comparison view",
-    ],
-    links: { live: "#", github: "#", caseStudy: false },
-    year: "2023",
-  },
-  {
-    id: "p9",
-    slug: "data-analytics-dashboard",
-    title: "Data Analytics Dashboard",
-    category: "Data Analytics",
-    featured: false,
-    image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1400&auto=format&fit=crop",
-    description:
-      "A Power BI + React hybrid dashboard turning raw sales exports into cohort, funnel and revenue-trend visuals.",
-    longDescription:
-      "Combines a Power BI-modeled semantic layer with an embedded React reporting shell, giving stakeholders drill-down cohort and funnel views alongside a plain-English narrative summary generated from the same dataset.",
-    tech: ["Power BI", "Python", "SQL", "React.js"],
-    features: [
-      "Cohort retention & funnel visualizations",
-      "Revenue trend breakdown by segment",
-      "Drill-down filtering synced across charts",
-      "Exportable summary reports",
-    ],
-    links: { live: "#", github: "#", caseStudy: false },
-    year: "2024",
-  },
-  {
-    id: "p10",
-    slug: "student-management-system",
-    title: "Student Management System",
-    category: "Full Stack",
-    featured: false,
-    image:
-      "https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1400&auto=format&fit=crop",
-    description:
-      "A campus-facing app for attendance, grade tracking and timetable management across departments.",
-    longDescription:
-      "Built around three core workflows: marking attendance in bulk, entering and computing grade summaries, and publishing timetables that students and faculty can filter by department or section.",
-    tech: ["React.js", "Spring Boot", "MySQL"],
-    features: [
-      "Bulk attendance marking with quick-search roster",
-      "Automated grade summary computation",
-      "Department & section-filterable timetables",
-      "Exportable transcripts",
-    ],
-    links: { live: "#", github: "#", caseStudy: false },
-    year: "2023",
-  },
-  {
-    id: "p11",
-    slug: "food-delivery-website",
-    title: "Food Delivery Website",
-    category: "Full Stack",
-    featured: false,
-    image:
-      "https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1400&auto=format&fit=crop",
-    description:
-      "A restaurant-discovery and ordering flow with live cart totals, address selection and mock order tracking.",
-    longDescription:
-      "Covers the full ordering loop — browse restaurants, build an order with live totals and add-ons, confirm a delivery address, and follow a simulated order-status tracker through to 'delivered'.",
-    tech: ["React.js", "Node.js", "MongoDB", "TailwindCSS"],
-    features: [
-      "Restaurant & menu browsing with search",
-      "Live cart totals with add-ons and offers",
-      "Address selection with map preview",
-      "Simulated real-time order tracking",
-    ],
-    links: { live: "#", github: "#", caseStudy: false },
-    year: "2023",
+    tools: ["SEO", "Google Ads / PPC", "Social Media Marketing"],
+    platforms: ["Search", "LinkedIn", "Instagram", "Facebook"],
+    tags: ["Campaign", "Strategy", "Analytics"],
   },
 ];
+
+export const getProjectBySlug = (slug) => projects.find((p) => p.slug === slug);
+export const featuredProjects = projects.filter((p) => p.featured);
