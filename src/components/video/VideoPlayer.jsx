@@ -4,33 +4,29 @@ import CoverArt from "@/components/ui/CoverArt";
 
 const RATIO = { "16:9": "aspect-video", "9:16": "aspect-[9/16]", "1:1": "aspect-square" };
 
-/**
- * Responsive, lazy video player. Shows a thumbnail (supplied image or
- * generated CoverArt) with a play button; only loads the actual <video> /
- * YouTube iframe after the user clicks — so no video loads until requested
- * and sound never autoplays.
- */
 export default function VideoPlayer({ video, autoFocusPlay = false, className = "" }) {
   const [playing, setPlaying] = useState(autoFocusPlay);
   const ratio = RATIO[video.aspectRatio] || RATIO["16:9"];
   const isYouTube = video.type === "youtube";
 
   return (
-    <div className={`relative overflow-hidden rounded-2xl bg-[var(--color-ink)] ${ratio} ${className}`}>
+    <div className={`relative overflow-hidden rounded-2xl bg-[#0b132b] ${ratio} ${className}`}>
       {!playing ? (
         <button
+          type="button"
           onClick={() => setPlaying(true)}
-          data-cursor="view"
           aria-label={`Play ${video.title}`}
           className="group absolute inset-0 h-full w-full"
         >
-          {video.thumbnail ? (
-            <img src={video.thumbnail} alt={video.title} loading="lazy" className="h-full w-full object-cover" />
-          ) : (
-            <CoverArt seed={video.title} label={video.category} variant="ink" />
-          )}
+          <CoverArt
+            src={video.thumbnail}
+            seed={video.title}
+            label={video.category}
+            variant="navy"
+            imgClassName="group-hover:scale-105"
+          />
           <span className="absolute inset-0 flex items-center justify-center bg-black/25 transition-colors group-hover:bg-black/35">
-            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/95 text-[var(--color-ink)] transition-transform duration-300 group-hover:scale-110">
+            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#0f172a] shadow-lg transition-transform duration-300 group-hover:scale-110">
               <FiPlay className="ml-1 text-2xl" />
             </span>
           </span>

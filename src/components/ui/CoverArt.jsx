@@ -1,6 +1,18 @@
-// Deterministic, on-brand generated cover art — used whenever a project,
-// case study or video has no supplied image, so the gallery is never broken
-// and always matches the cream / off-black / burnt-orange system.
+import { useState } from "react";
+
+/**
+ * Real-life media slot mapped to `/public/assets/covers/*`.
+ * - Renders lazy-loaded <img> with crisp object-cover framing.
+ * - Optional muted `autoPlay loop playsInline` video preview on hover.
+ * - Safe `onError` fallback so missing local files NEVER break layouts or builds.
+ */
+
+const FALLBACK_GRADIENTS = [
+  "linear-gradient(135deg, #e0e7ff 0%, #f0f9ff 45%, #fce7f3 100%)",
+  "linear-gradient(135deg, #0b132b 0%, #1e293b 55%, #312e81 100%)",
+  "linear-gradient(135deg, #dbeafe 0%, #ede9fe 50%, #ffedd5 100%)",
+  "linear-gradient(135deg, #0f172a 0%, #1d4ed8 60%, #38bdf8 100%)",
+];
 
 function hash(str = "") {
   let h = 0;
@@ -8,97 +20,99 @@ function hash(str = "") {
   return Math.abs(h);
 }
 
-const INK = "#171717";
-const CREAM = "#f4f0e6";
-const ACCENT = "#d96c3f";
+const SLUG_MEDIA_MAP = {
+  luna16: "/assets/covers/luna16.jpg",
+  eurosat: "/assets/covers/eurosat.jpg",
+  tiri: "/assets/covers/film-studio.jpg",
+  film: "/assets/covers/film-studio.jpg",
+  video: "/assets/covers/film-studio.jpg",
+  makphalt: "/assets/covers/film-studio.jpg",
+  fanbe: "/assets/covers/film-studio.jpg",
+  blog: "/assets/covers/dev-workspace.jpg",
+  webninjaz: "/assets/covers/dev-workspace.jpg",
+  frontend: "/assets/covers/dev-workspace.jpg",
+  alexa: "/assets/covers/analytics-workspace.jpg",
+  sentiment: "/assets/covers/analytics-workspace.jpg",
+  marketing: "/assets/covers/analytics-workspace.jpg",
+  seo: "/assets/covers/hero-pill.jpg",
+};
+
+function inferCover(seed = "", label = "") {
+  const hay = `${seed} ${label}`.toLowerCase();
+  for (const [key, src] of Object.entries(SLUG_MEDIA_MAP)) {
+    if (hay.includes(key)) return src;
+  }
+  return "/assets/covers/dev-workspace.jpg";
+}
 
 export default function CoverArt({
+  src,
+  videoSrc,
   seed = "",
   label = "",
-  variant = "ink", // "ink" | "cream"
+  alt,
+  variant = "light", // "light" | "ink" | "navy"
   className = "",
+  imgClassName = "",
+  loading = "lazy",
 }) {
-  const h = hash(seed);
-  const composition = h % 4;
-  const dark = variant === "ink";
-  const bg = dark ? INK : CREAM;
-  const fg = dark ? CREAM : INK;
-  const line = dark ? "rgba(244,240,230,0.14)" : "rgba(23,23,23,0.14)";
-  const initials = (seed.match(/\b[A-Za-z]/g) || ["A"]).slice(0, 2).join("").toUpperCase();
+  const [failed, setFailed] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const resolvedSrc = src || inferCover(seed, label);
+  const dark = variant === "ink" || variant === "navy";
+  const gradient = FALLBACK_GRADIENTS[hash(seed) % FALLBACK_GRADIENTS.length];
+  const isDarkFallback = gradient.includes("#0b132b") || gradient.includes("#0f172a");
 
   return (
-    <svg
-      viewBox="0 0 160 90"
-      preserveAspectRatio="xMidYMid slice"
-      className={className}
-      role="img"
-      aria-label={label || seed}
-      style={{ width: "100%", height: "100%", display: "block" }}
+    <div
+      className={`relative h-full w-full overflow-hidden ${dark ? "bg-[#0b132b]" : "bg-[#f1f5f9]"} ${className}`}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
     >
-      <rect width="160" height="90" fill={bg} />
-
-      {/* faint grid */}
-      <g stroke={line} strokeWidth="0.4">
-        <line x1="0" y1="30" x2="160" y2="30" />
-        <line x1="0" y1="60" x2="160" y2="60" />
-        <line x1="53" y1="0" x2="53" y2="90" />
-        <line x1="107" y1="0" x2="107" y2="90" />
-      </g>
-
-      {composition === 0 && (
-        <>
-          <circle cx="118" cy="30" r="30" fill={ACCENT} opacity="0.92" />
-          <circle cx="118" cy="30" r="30" fill="none" stroke={fg} strokeWidth="0.5" opacity="0.4" />
-          <rect x="16" y="54" width="46" height="4" fill={fg} opacity="0.85" />
-        </>
-      )}
-      {composition === 1 && (
-        <>
-          <path d="M0 90 L0 40 Q80 10 160 46 L160 90 Z" fill={ACCENT} opacity="0.9" />
-          <circle cx="36" cy="30" r="14" fill="none" stroke={fg} strokeWidth="1.2" opacity="0.6" />
-        </>
-      )}
-      {composition === 2 && (
-        <>
-          <rect x="96" y="0" width="64" height="90" fill={ACCENT} opacity="0.9" />
-          <g stroke={fg} strokeWidth="0.8" opacity="0.5" fill="none">
-            <circle cx="128" cy="45" r="22" />
-            <circle cx="128" cy="45" r="13" />
-          </g>
-        </>
-      )}
-      {composition === 3 && (
-        <>
-          <polygon points="160,0 160,90 70,90" fill={ACCENT} opacity="0.9" />
-          <line x1="14" y1="20" x2="70" y2="20" stroke={fg} strokeWidth="1" opacity="0.7" />
-          <line x1="14" y1="28" x2="54" y2="28" stroke={fg} strokeWidth="1" opacity="0.45" />
-        </>
-      )}
-
-      <text
-        x="14"
-        y="40"
-        fontFamily="'Space Grotesk', sans-serif"
-        fontSize="26"
-        fontWeight="700"
-        fill={fg}
-        opacity="0.92"
-      >
-        {initials}
-      </text>
-      {label && (
-        <text
-          x="14"
-          y="80"
-          fontFamily="'JetBrains Mono', monospace"
-          fontSize="4.6"
-          letterSpacing="1"
-          fill={fg}
-          opacity="0.6"
+      {!failed ? (
+        <img
+          src={resolvedSrc}
+          alt={alt || seed || label || "Portfolio showcase cover"}
+          loading={loading}
+          decoding="async"
+          onError={() => setFailed(true)}
+          className={`h-full w-full object-cover transition-transform duration-700 ease-out ${imgClassName}`}
+        />
+      ) : (
+        <div
+          className="flex h-full w-full flex-col justify-between p-5"
+          style={{ background: gradient }}
+          role="img"
+          aria-label={alt || label || seed}
         >
-          {label.toUpperCase()}
-        </text>
+          <span
+            className={`eyebrow ${isDarkFallback ? "text-white/70" : "text-slate-700/70"}`}
+          >
+            {label || "Showcase"}
+          </span>
+          <span
+            className={`font-[family-name:var(--font-display)] text-lg font-semibold leading-tight ${
+              isDarkFallback ? "text-white" : "text-slate-900"
+            }`}
+          >
+            {seed || "Arun Gupta"}
+          </span>
+        </div>
       )}
-    </svg>
+
+      {/* Optional muted looping video preview on hover */}
+      {videoSrc && hovered && !failed && (
+        <video
+          src={videoSrc}
+          poster={resolvedSrc}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="none"
+          className="absolute inset-0 h-full w-full object-cover transition-opacity duration-300"
+        />
+      )}
+    </div>
   );
 }

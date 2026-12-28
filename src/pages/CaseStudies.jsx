@@ -9,26 +9,37 @@ import CoverArt from "@/components/ui/CoverArt";
 import { caseStudies } from "@/data/caseStudies";
 
 export default function CaseStudies() {
-  useSetNavTone("cream");
+  useSetNavTone("light");
   return (
     <PageTransition>
       <Helmet>
-        <title>Case Studies — Arun Gupta | Strategy & Execution</title>
-        <meta name="description" content="Editorial case studies on Arun Gupta's digital marketing, SEO and brand work — context, strategy, execution and learnings." />
+        <title>Case Studies — Arun Gupta | Strategy &amp; Engineering</title>
+        <meta
+          name="description"
+          content="Deep-dive case studies covering LUNA16, EuroSAT Hybrid CNN+ViT, Tiri Innovative digital growth & brand film, Webninjaz internship, and Alexa sentiment NLP."
+        />
         <link rel="canonical" href="https://arunspx007portfolio.netlify.app/case-studies" />
       </Helmet>
 
-      <div className="surface-cream min-h-screen pt-32">
-        <section className="container-page">
-          <Reveal><span className="eyebrow text-accent">Case Studies</span></Reveal>
-          <Reveal delay={0.08}>
-            <h1 className="display-xl mt-4 text-5xl sm:text-6xl md:text-7xl">The thinking,<br />end to end.</h1>
-          </Reveal>
-          <Reveal delay={0.16}>
-            <p className="mt-6 max-w-2xl text-lg text-current/65">
-              A closer read on selected work — the business context, the strategy, how it was executed, and what I took from it. Written as reports, not highlight reels.
-            </p>
-          </Reveal>
+      <div className="min-h-screen bg-[#fafbfd] text-[#0f172a]">
+        <section className="hero-pastel-wash relative overflow-hidden pt-32 pb-16 sm:pt-36">
+          <div className="hairline-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+          <div className="container-page relative">
+            <Reveal>
+              <span className="eyebrow text-[var(--color-accent)]">Case Studies</span>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <h1 className="display-xl mt-3 text-4xl sm:text-6xl">
+                The thinking,{" "}
+                <span className="font-editorial font-normal text-[#4338ca]">end to end.</span>
+              </h1>
+            </Reveal>
+            <Reveal delay={0.14}>
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+                Context, architecture, strategy, execution and honest learnings from AI/ML pipelines, full-stack builds and brand growth campaigns.
+              </p>
+            </Reveal>
+          </div>
         </section>
 
         <section className="container-page py-16">
@@ -36,30 +47,36 @@ export default function CaseStudies() {
             {caseStudies.map((cs, i) => (
               <motion.div
                 key={cs.id}
-                initial={{ opacity: 0, y: 28 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.55, delay: (i % 3) * 0.06 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.5, delay: (i % 3) * 0.06 }}
               >
                 <Link
                   to={`/case-studies/${cs.slug}`}
-                  data-cursor="view"
-                  className="group grid grid-cols-1 overflow-hidden rounded-2xl border border-[var(--line-on-cream)] transition-colors hover:border-[var(--color-accent)] md:grid-cols-[1fr_1.3fr]"
+                  className="card-float group grid grid-cols-1 overflow-hidden rounded-2xl p-3 hover:-translate-y-1 hover:border-indigo-200 md:grid-cols-[1fr_1.35fr]"
                 >
-                  <div className="aspect-[16/10] overflow-hidden md:aspect-auto">
-                    <div className="h-full w-full transition-transform duration-700 group-hover:scale-105">
-                      <CoverArt seed={cs.title} label={cs.category} variant={i % 2 === 0 ? "ink" : "cream"} />
-                    </div>
+                  <div className="aspect-[16/10] overflow-hidden rounded-xl md:aspect-auto md:min-h-[240px]">
+                    <CoverArt
+                      src={cs.coverImage}
+                      seed={cs.title}
+                      label={cs.category}
+                      variant="light"
+                      imgClassName="group-hover:scale-105"
+                    />
                   </div>
-                  <div className="flex flex-col justify-center gap-4 p-8 md:p-10">
-                    <div className="flex items-center gap-3">
-                      <span className="eyebrow text-accent">{cs.category}</span>
-                      <span className="font-mono text-xs opacity-50">{cs.year}</span>
+                  <div className="flex flex-col justify-center gap-3.5 p-6 md:p-9">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="eyebrow text-[var(--color-accent)]">{cs.category}</span>
+                      <span className="font-mono text-xs text-slate-400">{cs.year}</span>
                     </div>
-                    <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold leading-snug md:text-3xl">{cs.title}</h2>
-                    <p className="leading-relaxed text-current/70">{cs.summary}</p>
-                    <span className="mt-1 inline-flex items-center gap-1 text-sm font-medium text-accent">
-                      Read case study <FiArrowUpRight className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold leading-snug tracking-tight text-[#0f172a] md:text-3xl">
+                      {cs.title}
+                    </h2>
+                    <p className="text-sm leading-relaxed text-slate-600 sm:text-base">{cs.summary}</p>
+                    <span className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-[#0f172a] group-hover:text-[var(--color-accent)]">
+                      Read case study
+                      <FiArrowUpRight className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </span>
                   </div>
                 </Link>

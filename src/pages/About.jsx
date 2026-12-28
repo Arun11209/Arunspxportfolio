@@ -1,66 +1,105 @@
 import { Helmet } from "react-helmet-async";
+import { FiDownload } from "react-icons/fi";
 import PageTransition from "@/components/layout/PageTransition";
 import { useSetNavTone } from "@/context/NavTheme";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
-import ResumeButton from "@/components/ui/ResumeButton";
+import CoverArt from "@/components/ui/CoverArt";
 import { Icon } from "@/lib/iconMap";
 import { profile, expertise } from "@/data/profile";
 import { skillGroups, certifications, nonTechnicalSkills } from "@/data/skills";
 import { education } from "@/data/experience";
 
 export default function About() {
-  useSetNavTone("cream");
+  useSetNavTone("light");
   return (
     <PageTransition>
       <Helmet>
-        <title>About — Arun Gupta | Digital Marketing & Web</title>
-        <meta name="description" content="About Arun Gupta — digital marketing, SEO and brand growth paired with hands-on web development. Skills, education and certifications." />
+        <title>About — Arun Gupta | Full-Stack, Data Science &amp; Marketing</title>
+        <meta
+          name="description"
+          content="About Arun Gupta — BCA (Data Science) at GLA University. Full-stack web developer, ML engineer, and digital marketing & video creator."
+        />
         <link rel="canonical" href="https://arunspx007portfolio.netlify.app/about" />
       </Helmet>
 
-      <div className="surface-cream min-h-screen pt-32">
-        {/* Intro */}
-        <section className="container-page">
-          <Reveal><span className="eyebrow text-accent">About</span></Reveal>
-          <Reveal delay={0.08}>
-            <h1 className="display-xl mt-4 max-w-4xl text-4xl sm:text-5xl md:text-6xl">
-              The thinking behind the digital execution.
-            </h1>
-          </Reveal>
-          <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[1.5fr_1fr]">
-            <Reveal delay={0.14}>
-              <p className="text-lg leading-relaxed text-current/75">{profile.shortBio}</p>
-              <p className="mt-5 leading-relaxed text-current/70">{profile.summary}</p>
-              <div className="mt-8"><ResumeButton /></div>
+      <div className="min-h-screen bg-[#fafbfd] text-[#0f172a]">
+        <section className="hero-pastel-wash relative overflow-hidden pt-32 pb-16 sm:pt-36">
+          <div className="hairline-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+          <div className="container-page relative">
+            <Reveal>
+              <span className="eyebrow text-[var(--color-accent)]">About</span>
             </Reveal>
-            <Reveal delay={0.2}>
-              <div className="rounded-2xl border border-[var(--line-on-cream)] p-6">
-                <h3 className="eyebrow mb-4 text-current/50">Core Expertise</h3>
-                <ul className="flex flex-col gap-2.5">
-                  {expertise.map((e) => (
-                    <li key={e} className="flex items-start gap-2.5 text-current/80">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]" />
-                      {e}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            <Reveal delay={0.08}>
+              <h1 className="display-xl mt-3 max-w-4xl text-4xl sm:text-5xl md:text-6xl">
+                The thinking behind the{" "}
+                <span className="font-editorial font-normal text-[#4338ca]">code &amp; growth.</span>
+              </h1>
             </Reveal>
+            <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-start">
+              <Reveal delay={0.14}>
+                <p className="text-base leading-relaxed text-slate-700 sm:text-lg">{profile.shortBio}</p>
+                <p className="mt-5 text-base leading-relaxed text-slate-600">{profile.summary}</p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <a
+                    href={profile.resumeUrl}
+                    download={profile.resumeFileName}
+                    className="cta-pill-dark inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold hover:-translate-y-0.5"
+                  >
+                    <FiDownload /> Tech / Full-Stack Resume
+                  </a>
+                  <a
+                    href={profile.marketingResumeUrl}
+                    download={profile.marketingResumeFileName}
+                    className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-800 shadow-sm transition-colors hover:border-slate-300"
+                  >
+                    <FiDownload /> Digital Marketing Resume
+                  </a>
+                </div>
+              </Reveal>
+
+              <Reveal delay={0.2}>
+                <div className="card-float overflow-hidden rounded-2xl p-3">
+                  <div className="aspect-[16/10] overflow-hidden rounded-xl">
+                    <CoverArt src="/assets/covers/hero-pill.jpg" alt="Studio collaboration" loading="eager" />
+                  </div>
+                  <div className="p-4">
+                    <h3 className="eyebrow mb-3 text-slate-400">Core Expertise</h3>
+                    <div className="flex flex-wrap gap-2">
+                      {expertise.map((e) => (
+                        <span key={e} className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
+                          {e}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </Reveal>
+            </div>
           </div>
         </section>
 
         {/* Skills */}
         <section className="container-page py-20">
-          <SectionHeading eyebrow="Toolkit" title="Skills & Capabilities" description="Grouped by discipline — marketing and social at the front, with the web and analytics skills that back them up." align="left" />
+          <SectionHeading
+            eyebrow="Toolkit"
+            title="Skills & Capabilities"
+            description="Full-stack web development, Data Science/ML, digital marketing and production tools."
+            align="left"
+          />
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {skillGroups.map((group, gi) => (
               <Reveal key={group.id} delay={(gi % 2) * 0.08}>
-                <div className="h-full rounded-2xl border border-[var(--line-on-cream)] p-6">
-                  <h3 className="mb-5 font-[family-name:var(--font-display)] text-lg font-semibold">{group.title}</h3>
+                <div className="card-float h-full rounded-2xl p-6">
+                  <h3 className="mb-5 font-[family-name:var(--font-display)] text-lg font-bold text-[#0f172a]">
+                    {group.title}
+                  </h3>
                   <div className="flex flex-wrap gap-2.5">
                     {group.items.map((item) => (
-                      <span key={item.name} className="inline-flex items-center gap-2 rounded-full border border-current/15 px-3.5 py-2 text-sm transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]">
+                      <span
+                        key={item.name}
+                        className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-indigo-200 hover:bg-indigo-50 hover:text-[var(--color-accent)]"
+                      >
                         <Icon name={item.icon} className="text-base" />
                         {item.name}
                       </span>
@@ -72,11 +111,13 @@ export default function About() {
           </div>
 
           <Reveal className="mt-6">
-            <div className="rounded-2xl border border-[var(--line-on-cream)] p-6">
-              <h3 className="eyebrow mb-4 text-current/50">Non-Technical Strengths</h3>
+            <div className="card-float rounded-2xl p-6">
+              <h3 className="eyebrow mb-4 text-slate-400">Non-Technical Strengths</h3>
               <div className="flex flex-wrap gap-2.5">
                 {nonTechnicalSkills.map((s) => (
-                  <span key={s} className="rounded-full bg-[var(--color-ink)] px-3.5 py-2 text-sm text-[var(--color-cream)]">{s}</span>
+                  <span key={s} className="rounded-full bg-[#0b132b] px-4 py-2 text-sm font-medium text-white">
+                    {s}
+                  </span>
                 ))}
               </div>
             </div>
@@ -91,14 +132,20 @@ export default function About() {
               <div className="flex flex-col gap-4">
                 {education.map((ed) => (
                   <Reveal key={ed.id}>
-                    <div className="rounded-2xl border border-[var(--line-on-cream)] p-6">
+                    <div className="card-float rounded-2xl p-6">
                       <div className="flex items-center justify-between gap-3">
-                        <span className="font-mono text-xs opacity-50">{ed.period}</span>
-                        {ed.current && <span className="rounded-full bg-[var(--color-accent)] px-2.5 py-0.5 text-[11px] text-white">Current</span>}
+                        <span className="font-mono text-xs text-slate-400">{ed.period}</span>
+                        {ed.current && (
+                          <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-[var(--color-accent)]">
+                            Current
+                          </span>
+                        )}
                       </div>
-                      <h3 className="mt-2 font-[family-name:var(--font-display)] text-lg font-semibold">{ed.title}</h3>
-                      <p className="mt-1 text-sm text-current/60">{ed.org}</p>
-                      <p className="mt-3 text-sm leading-relaxed text-current/70">{ed.detail}</p>
+                      <h3 className="mt-2 font-[family-name:var(--font-display)] text-lg font-bold text-[#0f172a]">
+                        {ed.title}
+                      </h3>
+                      <p className="mt-1 text-sm font-medium text-slate-500">{ed.org}</p>
+                      <p className="mt-3 text-sm leading-relaxed text-slate-600">{ed.detail}</p>
                     </div>
                   </Reveal>
                 ))}
@@ -110,12 +157,14 @@ export default function About() {
               <div className="flex flex-col gap-4">
                 {certifications.map((c) => (
                   <Reveal key={c.title}>
-                    <div className="rounded-2xl border border-[var(--line-on-cream)] p-6">
-                      <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold leading-snug">{c.title}</h3>
-                      <p className="mt-1 text-sm text-accent">{c.org}</p>
+                    <div className="card-float rounded-2xl p-6">
+                      <h3 className="font-[family-name:var(--font-display)] text-lg font-bold leading-snug text-[#0f172a]">
+                        {c.title}
+                      </h3>
+                      <p className="mt-1 text-sm font-semibold text-[var(--color-accent)]">{c.org}</p>
                       <ul className="mt-3 flex flex-col gap-2">
                         {c.points.map((p) => (
-                          <li key={p} className="flex items-start gap-2.5 text-sm leading-relaxed text-current/70">
+                          <li key={p} className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-600">
                             <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]" />
                             {p}
                           </li>

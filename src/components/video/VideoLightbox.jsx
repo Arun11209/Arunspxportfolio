@@ -7,6 +7,7 @@ import VideoPlayer from "./VideoPlayer";
 // Escape, backdrop click or the X. Width adapts to the video aspect ratio.
 export default function VideoLightbox({ video, onClose }) {
   useEffect(() => {
+    if (!video) return;
     function onKey(e) { if (e.key === "Escape") onClose(); }
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
@@ -14,7 +15,7 @@ export default function VideoLightbox({ video, onClose }) {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
-  }, [onClose]);
+  }, [video, onClose]);
 
   const widthClass = video?.aspectRatio === "9:16" ? "max-w-sm" : video?.aspectRatio === "1:1" ? "max-w-xl" : "max-w-4xl";
 

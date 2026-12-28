@@ -1,176 +1,243 @@
-// Central project data. Add a new project by appending an object here and
-// (optionally) dropping a cover image in /public/assets/covers — if no image
-// is supplied, an on-brand generated CoverArt is used automatically.
-//
-// Supported fields (all optional except id, slug, title, category):
-//   id, slug, title, category, description, objective, strategy, execution,
-//   deliverables[], tools[], platforms[], thumbnail, coverImage,
-//   galleryImages[], videoUrl, videoThumbnail, publishedDate, featured,
-//   metrics[], liveUrl, tags[]
-//
-// NOTE: No performance metrics are claimed where they aren't documented.
-// Leave `metrics` empty and use objective / strategy / execution instead.
+// Central project data. All coverImage paths map to local files in
+// /public/assets/covers/ with automatic safe fallback in CoverArt.
 
 export const projectCategories = [
   "All Work",
+  "AI & Data Science",
   "Website Development",
-  "Digital Marketing",
-  "Social Media",
   "Video & Reels",
+  "Digital Marketing",
   "SEO & Content",
-  "Marketing Projects",
 ];
 
 export const projects = [
   {
+    id: "pr-luna16",
+    slug: "luna16-lung-nodule-pipeline",
+    title: "LUNA16 AI Medical Pipeline",
+    category: "AI & Data Science",
+    featured: true,
+    latest: true,
+    subtitle: "Lung Nodule Segmentation & Classification — Full-Stack & Computer Vision",
+    description:
+      "End-to-end CT scan lung nodule segmentation and malignancy classification pipeline using ResNet-UNet and SwinUNETR architectures in PyTorch and TensorFlow.",
+    objective:
+      "Automate candidate lung nodule localization and binary classification from LUNA16 thoracic CT volumes to assist diagnostic research workflows.",
+    strategy:
+      "Combine strong 2D/3D encoder-decoder backbones (ResNet-UNet for fast baseline slices, SwinUNETR for long-range volumetric context) with strict train/validation patient-level splits and Dice/BCE hybrid loss.",
+    execution:
+      "Preprocessed DICOM/MHD volumes into Hounsfield-unit normalized patches, trained segmentation and classification heads in PyTorch/TensorFlow, evaluated overlap/ROC curves, and designed a clean clinical viewer concept.",
+    deliverables: [
+      "CT Hounsfield preprocessing & patch extraction pipeline",
+      "ResNet-UNet segmentation baseline",
+      "SwinUNETR transformer-based volumetric architecture",
+      "Classification evaluation notebook & diagnostic metrics",
+    ],
+    tools: ["PyTorch", "TensorFlow", "ResNet-UNet", "SwinUNETR", "OpenCV", "Python"],
+    platforms: ["Research Pipeline", "Web Demo UI"],
+    coverImage: "/assets/covers/luna16.jpg",
+    publishedDate: "2026",
+    tags: ["Computer Vision", "Medical AI", "PyTorch"],
+    badge: "Full-Stack & ML",
+    metricNote: "Academic/research benchmark on LUNA16 dataset (no clinical deployment claimed).",
+  },
+  {
     id: "pr-tiri-brand-film",
     slug: "tiri-systems-brand-film",
-    title: "TIRI Systems — Product Brand Film",
+    title: "Tiri Brand Film & AI Promos",
     category: "Video & Reels",
     featured: true,
+    subtitle: "Tiri Innovative, Makphalt & Fanbe — Commercial Reels & Directing",
     description:
-      "A short brand film produced as part of TIRI Systems' product marketing — concept, creative direction and edit aligned to the brand.",
+      "Short commercial brand film and promotional AI reels produced for Tiri Innovative / TIRI Systems, plus creative reel work spanning Makphalt and Fanbe campaigns.",
     objective:
-      "Present TIRI Systems' product in a concise, on-brand video suitable for social and website use.",
+      "Present industrial and consumer brands through concise, high-retention videos tailored for Instagram Reels, LinkedIn and hero website embeds.",
     strategy:
-      "Keep the edit tight and product-led: a clear hook, the product in focus, and brand identity preserved throughout rather than overlaid with heavy effects.",
+      "Lead with a tight 3-second visual hook, keep product identity authentic and unmodified, and pace edits with sound-optional captions so reels perform muted in feeds.",
     execution:
-      "Handled creative direction and assembly of the footage into a finished 16:9 cut, maintaining the original TIRI Systems branding and product appearance.",
+      "Directed visual storyboards, assembled commercial footage and AI-assisted promo sequences, colour-graded for crisp mobile clarity, and exported 16:9 and 9:16 deliverables.",
     deliverables: [
-      "Finished 16:9 brand film",
-      "Social-ready creative direction",
+      "Finished 16:9 Tiri Systems brand film",
+      "Short-form promo concepts for Makphalt & Fanbe",
+      "Social-ready pacing & caption structure",
       "On-brand edit preserving product identity",
     ],
-    tools: ["Video Editing", "Creative Direction"],
-    platforms: ["Instagram", "Website", "LinkedIn"],
+    tools: ["Video Editing", "Creative Direction", "AI Video Workflows", "Motion Graphics"],
+    platforms: ["Instagram", "LinkedIn", "Website"],
+    coverImage: "/assets/covers/film-studio.jpg",
     videoUrl: "/assets/videos/tiri-brand-film.mp4",
     aspectRatio: "16:9",
     publishedDate: "2026",
-    tags: ["Branding", "Product Video", "Creative Strategy"],
+    tags: ["Brand Film", "Commercial Reels", "AI Promos"],
+    badge: "Video Production & Marketing",
+  },
+  {
+    id: "pr-eurosat",
+    slug: "eurosat-land-use-classification",
+    title: "EuroSAT Land-Use Classification",
+    category: "AI & Data Science",
+    featured: true,
+    subtitle: "Hybrid CNN + Cross-Attention Vision Transformer on Satellite Imagery",
+    description:
+      "Remote-sensing land-use and land-cover classification combining local convolutional texture extraction with global Cross-Attention ViT reasoning across 10 EuroSAT classes.",
+    objective:
+      "Improve multi-class satellite patch discrimination on visually similar classes (e.g. pastures vs. permanent crops, rivers vs. highways).",
+    strategy:
+      "Fuse CNN feature maps capturing fine spatial edges with a Cross-Attention Vision Transformer branch that models global scene context.",
+    execution:
+      "Built the data augmentation pipeline on Sentinel-2 RGB EuroSAT tiles, implemented the hybrid architecture in PyTorch, logged per-class precision/recall confusion matrices, and exported reproducible experiments.",
+    deliverables: [
+      "Sentinel-2 augmentation & stratified loader",
+      "Hybrid CNN + Cross-Attention ViT model",
+      "Ablation comparison vs. pure CNN baseline",
+      "Confusion matrix & error-analysis report",
+    ],
+    tools: ["PyTorch", "Vision Transformer", "CNN", "NumPy", "Matplotlib"],
+    platforms: ["Google Colab", "Jupyter Notebook"],
+    coverImage: "/assets/covers/eurosat.jpg",
+    publishedDate: "2026",
+    tags: ["Deep Learning", "Remote Sensing", "ViT"],
+    badge: "AI & Research",
+    metricNote: "Research experiment evaluated on standard EuroSAT 10-class benchmark.",
+  },
+  {
+    id: "pr-blog-platform",
+    slug: "business-blog-content-platform",
+    title: "React + Tailwind + Appwrite Blog",
+    category: "Website Development",
+    featured: true,
+    subtitle: "Full-Stack Content & Publishing Platform with RBAC & SEO Structure",
+    description:
+      "Responsive blog and content management platform built with React, Tailwind CSS and Appwrite — featuring authentication, role-based access and SEO-friendly routing.",
+    objective:
+      "Give businesses a fast, self-serve publishing platform that ranks cleanly in search engines without heavyweight CMS bloat.",
+    strategy:
+      "Pair React + Tailwind CSS for instant client UX with Appwrite Auth, Databases and Storage, structuring every article around clean headings, slugs and semantic metadata.",
+    execution:
+      "Implemented full CRUD publishing workflows, protected author routes, rich media uploads, responsive reading typography and SEO meta structure.",
+    deliverables: [
+      "React + Tailwind CSS web application",
+      "Appwrite auth, database & media storage",
+      "CRUD editor with role-based permissions",
+      "Mobile-first, SEO-friendly page hierarchy",
+    ],
+    tools: ["React.js", "Tailwind CSS", "Appwrite", "Node.js", "SEO"],
+    platforms: ["Website", "Cloud"],
+    coverImage: "/assets/covers/dev-workspace.jpg",
+    publishedDate: "2025 – 2026",
+    tags: ["Full-Stack", "React", "Appwrite"],
+    badge: "Full-Stack Web",
+  },
+  {
+    id: "pr-alexa-sentiment",
+    slug: "alexa-review-sentiment-analysis",
+    title: "Alexa Review Sentiment Analysis",
+    category: "AI & Data Science",
+    featured: false,
+    subtitle: "NLP Classification Web App Powered by Flask & CatBoost",
+    description:
+      "End-to-end NLP sentiment classifier predicting positive/negative sentiment from Amazon Alexa customer reviews, served via a Flask web API with a CatBoost model.",
+    objective:
+      "Turn raw customer review text into fast, interpretable sentiment predictions usable by product and marketing teams.",
+    strategy:
+      "Clean and vectorize review text with TF-IDF/NLP preprocessing, benchmark linear and tree-based models, and wrap the best CatBoost pipeline in a lightweight Flask endpoint.",
+    execution:
+      "Performed EDA on rating distributions and review lengths, handled class imbalance, serialized the trained CatBoost model + vectorizer, and built a simple prediction interface in Flask.",
+    deliverables: [
+      "Text cleaning & feature extraction pipeline",
+      "CatBoost sentiment classifier",
+      "Flask REST endpoint & demo form",
+      "EDA & evaluation notebook",
+    ],
+    tools: ["Python", "Flask", "CatBoost", "NLP", "Scikit-learn"],
+    platforms: ["Web API", "Jupyter"],
+    coverImage: "/assets/covers/analytics-workspace.jpg",
+    publishedDate: "2025",
+    tags: ["NLP", "Flask", "CatBoost"],
+    badge: "Data Science & API",
   },
   {
     id: "pr-tiri-digital",
     slug: "tiri-systems-digital-marketing",
-    title: "TIRI Systems — Website & Digital Marketing",
+    title: "TIRI Systems — Website & Digital Growth",
     category: "Digital Marketing",
-    featured: true,
+    featured: false,
+    subtitle: "Integrated Web Optimisation, On-Page SEO & Social Media",
     description:
-      "Ongoing website optimisation, SEO and social media work for TIRI Systems — combining development and marketing in one role.",
+      "Ongoing website optimisation, SEO and social media work for TIRI Systems — combining frontend engineering and digital growth in one role.",
     objective:
-      "Improve TIRI Systems' online visibility and engagement by optimising the website and running coordinated SEO and social content.",
+      "Improve online visibility and audience engagement by aligning website structure with search and social campaigns.",
     strategy:
-      "Treat the website and social channels as one funnel: optimise on-page SEO and site structure, then feed consistent, brand-aligned content and campaigns into the channels that bring people back to it.",
+      "Treat the website and social channels as one funnel: keep technical/on-page SEO clean, then feed consistent brand-aligned content back to high-intent landing pages.",
     execution:
-      "Maintain and optimise the website, run on-page SEO (meta titles/descriptions, keyword and content optimisation), plan and create social content for LinkedIn and Instagram, support Google Ads campaign planning and monitor performance.",
+      "Maintain and optimise site performance, update meta titles/descriptions/content for target keywords, manage LinkedIn & Instagram creatives, and assist with Google Ads planning.",
     deliverables: [
-      "On-page SEO improvements (titles, meta descriptions, content)",
-      "Social content for LinkedIn & Instagram",
-      "Marketing creatives and captions",
-      "Google Ads / PPC campaign support",
-      "Performance monitoring with available analytics",
+      "On-page SEO & metadata optimisation",
+      "LinkedIn & Instagram content system",
+      "Marketing creatives & campaign copy",
+      "Google Ads keyword research & reporting",
     ],
     tools: ["SEO", "Google Ads", "Analytics", "HTML/CSS/JS"],
     platforms: ["Website", "LinkedIn", "Instagram"],
+    coverImage: "/assets/covers/analytics-workspace.jpg",
     publishedDate: "2026",
-    tags: ["SEO", "Social Media", "Campaign Support"],
+    tags: ["SEO", "Social Media", "Campaigns"],
+    badge: "Digital Marketing",
   },
   {
     id: "pr-webninjaz-frontend",
     slug: "webninjaz-frontend-development",
-    title: "Webninjaz Technology — Responsive Frontend Development",
+    title: "Webninjaz — Responsive Frontend Internship",
     category: "Website Development",
-    featured: true,
+    featured: false,
+    subtitle: "Six-Month React.js Engineering Internship",
     description:
-      "Front-end development during my internship at Webninjaz Technology — building responsive, user-friendly interfaces in React.js alongside the development team.",
+      "Production front-end development during my internship at Webninjaz Technology — building responsive, user-friendly interfaces in React.js within a collaborative team.",
     objective:
-      "Contribute production front-end work to the team's websites and web applications, with a focus on responsiveness and usability.",
+      "Deliver clean, reusable React interfaces and resolve front-end responsiveness bugs on live client websites.",
     strategy:
-      "Build mobile-first and component-first: reusable React components, layouts that adapt cleanly across screen sizes, and small, reviewable changes through a Git workflow.",
+      "Build mobile-first reusable components with disciplined Git/GitHub pull requests and cross-browser testing.",
     execution:
-      "Worked on front-end development using React.js, HTML, CSS and JavaScript; assisted in developing responsive websites and web applications; collaborated with the development team to implement features and resolve technical issues; and used Git and GitHub for version control and repository management.",
+      "Implemented responsive pages in React.js, HTML, CSS and JavaScript, fixed layout regressions, and collaborated closely with senior developers.",
     deliverables: [
-      "Responsive front-end interfaces",
-      "React.js components and pages",
-      "Feature implementation and bug fixes",
-      "Improved responsiveness and user experience",
+      "Responsive React.js components & pages",
+      "Feature delivery & bug resolution",
+      "Git/GitHub collaborative workflow",
+      "Mobile UX improvements",
     ],
     tools: ["React.js", "HTML", "CSS", "JavaScript", "Git", "GitHub"],
     platforms: ["Website", "Web Applications"],
+    coverImage: "/assets/covers/dev-workspace.jpg",
     publishedDate: "2025 – 2026",
-    tags: ["React.js", "Responsive Design", "Frontend"],
+    tags: ["React.js", "Frontend", "Responsive"],
+    badge: "Internship",
   },
   {
     id: "pr-seo-business-site",
     slug: "seo-optimized-business-website",
     title: "SEO-Optimised Business Website",
     category: "SEO & Content",
-    featured: true,
+    featured: false,
+    subtitle: "Search-First Responsive Site Architecture",
     description:
-      "A responsive business website built and optimised for search visibility and usability from the ground up.",
+      "A responsive business website built and optimised for search visibility, clean URL structure and fast mobile navigation from the first commit.",
     objective:
-      "Build a fast, responsive business website whose structure and content support search-engine visibility and a clean user experience.",
+      "Pair modern layout craft with strong on-page SEO fundamentals so every page is readable by both users and search crawlers.",
     strategy:
-      "Bake SEO into the build rather than bolt it on: a clean page structure, optimised titles and meta descriptions, sensible headings and URLs, and content written for both readers and search engines.",
+      "Design semantic headings, meta tags, clean URLs and fast layouts directly into the build rather than retrofitting SEO later.",
     execution:
-      "Developed and maintained the site in HTML, CSS and JavaScript; implemented on-page SEO across titles, meta descriptions, headings, URLs and keyword placement; and tuned layouts for mobile responsiveness, usability and faster navigation.",
+      "Developed the responsive front end, implemented keyword-aligned page copy and meta descriptions, and tested usability across mobile breakpoints.",
     deliverables: [
       "Responsive business website",
-      "On-page SEO implementation",
-      "Improved content structure & readability",
-      "Mobile-optimised layouts",
+      "On-page SEO & semantic hierarchy",
+      "Mobile-optimised navigation",
     ],
     tools: ["HTML", "CSS", "JavaScript", "SEO"],
     platforms: ["Website"],
-    tags: ["SEO", "Web Development", "On-Page"],
-  },
-  {
-    id: "pr-blog-platform",
-    slug: "business-blog-content-platform",
-    title: "Business Blog & Content Platform",
-    category: "Website Development",
-    featured: false,
-    description:
-      "A responsive blog and content platform with authentication, role-based access and SEO-friendly structure, built on React and Appwrite.",
-    objective:
-      "Give a business a self-serve platform to publish and manage content that is both easy to run and easy for search engines to read.",
-    strategy:
-      "Combine a clean React/Tailwind front end with Appwrite for auth, database and storage, and structure every post around SEO-friendly headings and keywords so published content works as organic reach.",
-    execution:
-      "Built the platform in React.js and TailwindCSS; integrated Appwrite for authentication, database and content storage; implemented full blog CRUD with role-based access; and structured content with SEO-friendly headings, keywords and page structure.",
-    deliverables: [
-      "React + TailwindCSS content platform",
-      "Appwrite auth, database & storage",
-      "Blog CRUD with role-based access control",
-      "SEO-friendly content structure",
-      "Mobile-optimised reading experience",
-    ],
-    tools: ["React.js", "TailwindCSS", "Appwrite", "SEO"],
-    platforms: ["Website"],
-    tags: ["Full Stack", "Content", "SEO"],
-  },
-  {
-    id: "pr-dm-campaign",
-    slug: "digital-marketing-campaign-project",
-    title: "Digital Marketing Campaign Project",
-    category: "Marketing Projects",
-    featured: false,
-    description:
-      "An end-to-end digital campaign planned across search and social, from audience and keyword research through to content and measurement.",
-    objective:
-      "Plan and run digital marketing campaigns across search and social channels tied to a target audience and clear business objectives.",
-    strategy:
-      "Start from the audience and objective, research the keywords that match intent, then create channel-specific content for search and social and read the results back to improve the next round.",
-    execution:
-      "Planned campaigns across search and social; performed keyword research for SEO and paid ads; created promotional content and copy for LinkedIn, Instagram and Facebook; applied SEO, PPC and social concepts to improve visibility and engagement; and used performance data and basic reporting to evaluate effectiveness.",
-    deliverables: [
-      "Cross-channel campaign plan",
-      "Keyword research for SEO & PPC",
-      "Social copy for LinkedIn, Instagram & Facebook",
-      "Performance evaluation & reporting",
-    ],
-    tools: ["SEO", "Google Ads / PPC", "Social Media Marketing"],
-    platforms: ["Search", "LinkedIn", "Instagram", "Facebook"],
-    tags: ["Campaign", "Strategy", "Analytics"],
+    coverImage: "/assets/covers/hero-pill.jpg",
+    publishedDate: "2025 – 2026",
+    tags: ["SEO", "Web Dev", "UX"],
+    badge: "SEO & Web",
   },
 ];
 

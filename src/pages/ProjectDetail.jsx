@@ -11,15 +11,15 @@ import { getProjectBySlug, projects } from "@/data/projects";
 function Block({ label, children }) {
   if (!children) return null;
   return (
-    <div className="border-t border-[var(--line-on-cream)] py-8">
-      <h2 className="eyebrow mb-4 text-accent">{label}</h2>
-      <div className="text-lg leading-relaxed text-current/80">{children}</div>
+    <div className="border-t border-slate-200/80 py-8">
+      <h2 className="eyebrow mb-3 text-[var(--color-accent)]">{label}</h2>
+      <div className="text-base leading-relaxed text-slate-700 sm:text-lg">{children}</div>
     </div>
   );
 }
 
 export default function ProjectDetail() {
-  useSetNavTone("cream");
+  useSetNavTone("light");
   const { slug } = useParams();
   const project = getProjectBySlug(slug);
   if (!project) return <Navigate to="/work" replace />;
@@ -35,30 +35,40 @@ export default function ProjectDetail() {
         <link rel="canonical" href={`https://arunspx007portfolio.netlify.app/work/${project.slug}`} />
       </Helmet>
 
-      <div className="surface-cream min-h-screen pt-28">
+      <div className="min-h-screen bg-[#fafbfd] pt-28 text-[#0f172a] sm:pt-32">
         <article className="container-page pb-20">
-          {/* Breadcrumbs */}
-          <nav className="mb-8 flex items-center gap-2 font-mono text-xs text-current/50">
+          <nav className="mb-8 flex flex-wrap items-center gap-2 font-mono text-xs text-slate-400">
             <Link to="/" className="hover:text-[var(--color-accent)]">Home</Link><span>/</span>
             <Link to="/work" className="hover:text-[var(--color-accent)]">Work</Link><span>/</span>
-            <span className="text-current/80">{project.title}</span>
+            <span className="text-slate-700">{project.title}</span>
           </nav>
 
-          <Reveal><span className="eyebrow text-accent">{project.category}</span></Reveal>
+          <Reveal>
+            <span className="eyebrow text-[var(--color-accent)]">{project.category}</span>
+          </Reveal>
           <Reveal delay={0.06}>
-            <h1 className="display-xl mt-4 max-w-4xl text-4xl sm:text-5xl md:text-6xl">{project.title}</h1>
+            <h1 className="display-xl mt-3 max-w-4xl text-3xl sm:text-5xl md:text-6xl">{project.title}</h1>
           </Reveal>
           <Reveal delay={0.12}>
-            <p className="mt-6 max-w-2xl text-lg text-current/70">{project.description}</p>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">{project.description}</p>
+            {project.metricNote && (
+              <p className="mt-3 inline-flex rounded-full border border-indigo-100 bg-indigo-50 px-3.5 py-1 text-xs font-medium text-indigo-700">
+                {project.metricNote}
+              </p>
+            )}
           </Reveal>
 
-          {/* Media */}
+          {/* Media frame */}
           <Reveal delay={0.16} className="mt-10">
             {project.videoUrl ? (
-              <VideoPlayer video={{ ...project, type: project.type || "file" }} className="border border-[var(--line-on-cream)]" />
+              <div className="overflow-hidden rounded-3xl border border-slate-200 bg-[#0b132b] p-2 shadow-[0_24px_60px_-24px_rgba(15,23,42,0.28)]">
+                <VideoPlayer video={{ ...project, type: project.type || "file", thumbnail: cover }} />
+              </div>
             ) : (
-              <div className="aspect-[16/9] overflow-hidden rounded-2xl border border-[var(--line-on-cream)]">
-                {cover ? <img src={cover} alt={project.title} className="h-full w-full object-cover" /> : <CoverArt seed={project.title} label={project.category} variant="ink" />}
+              <div className="aspect-[16/9] overflow-hidden rounded-3xl border border-slate-200 bg-white p-2 shadow-[0_20px_50px_-22px_rgba(15,23,42,0.16)]">
+                <div className="h-full w-full overflow-hidden rounded-2xl">
+                  <CoverArt src={cover} seed={project.title} label={project.category} variant="light" loading="eager" />
+                </div>
               </div>
             )}
           </Reveal>
@@ -69,57 +79,59 @@ export default function ProjectDetail() {
               <Block label="Strategy">{project.strategy}</Block>
               <Block label="Execution">{project.execution}</Block>
               {project.deliverables?.length > 0 && (
-                <div className="border-t border-[var(--line-on-cream)] py-8">
-                  <h2 className="eyebrow mb-4 text-accent">Deliverables</h2>
-                  <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                <div className="border-t border-slate-200/80 py-8">
+                  <h2 className="eyebrow mb-4 text-[var(--color-accent)]">Deliverables</h2>
+                  <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {project.deliverables.map((d) => (
-                      <li key={d} className="flex items-start gap-2.5 text-current/80">
+                      <li key={d} className="flex items-start gap-2.5 text-slate-700">
                         <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]" />
-                        {d}
+                        <span>{d}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
               )}
-              {project.galleryImages?.length > 0 && (
-                <div className="border-t border-[var(--line-on-cream)] py-8">
-                  <h2 className="eyebrow mb-4 text-accent">Gallery</h2>
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    {project.galleryImages.map((g, i) => (
-                      <img key={i} src={g} alt={`${project.title} ${i + 1}`} loading="lazy" className="w-full rounded-xl border border-[var(--line-on-cream)]" />
-                    ))}
-                  </div>
-                </div>
-              )}
             </div>
 
-            {/* Meta sidebar */}
             <aside className="h-max lg:sticky lg:top-28">
-              <div className="rounded-2xl border border-[var(--line-on-cream)] p-6">
+              <div className="card-float rounded-2xl p-6">
                 {project.tools?.length > 0 && (
                   <div className="mb-6">
-                    <h3 className="eyebrow mb-3 text-current/50">Tools</h3>
+                    <h3 className="eyebrow mb-3 text-slate-400">Tools &amp; Stack</h3>
                     <div className="flex flex-wrap gap-2">
-                      {project.tools.map((t) => <span key={t} className="rounded-full border border-current/15 px-3 py-1 text-xs">{t}</span>)}
+                      {project.tools.map((t) => (
+                        <span key={t} className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
+                          {t}
+                        </span>
+                      ))}
                     </div>
                   </div>
                 )}
                 {project.platforms?.length > 0 && (
                   <div className="mb-6">
-                    <h3 className="eyebrow mb-3 text-current/50">Platforms</h3>
+                    <h3 className="eyebrow mb-3 text-slate-400">Platforms</h3>
                     <div className="flex flex-wrap gap-2">
-                      {project.platforms.map((t) => <span key={t} className="rounded-full border border-current/15 px-3 py-1 text-xs">{t}</span>)}
+                      {project.platforms.map((t) => (
+                        <span key={t} className="rounded-full border border-slate-200 px-3 py-1 text-xs font-medium text-slate-600">
+                          {t}
+                        </span>
+                      ))}
                     </div>
                   </div>
                 )}
                 {project.publishedDate && (
                   <div className="mb-6">
-                    <h3 className="eyebrow mb-2 text-current/50">Year</h3>
-                    <p className="font-mono text-sm">{project.publishedDate}</p>
+                    <h3 className="eyebrow mb-1.5 text-slate-400">Year</h3>
+                    <p className="font-mono text-sm font-medium text-[#0f172a]">{project.publishedDate}</p>
                   </div>
                 )}
                 {project.liveUrl && (
-                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-medium text-accent">
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent)] hover:underline"
+                  >
                     Visit live <FiExternalLink />
                   </a>
                 )}
@@ -127,18 +139,25 @@ export default function ProjectDetail() {
             </aside>
           </div>
 
-          {/* Related */}
           {related.length > 0 && (
-            <div className="mt-16 border-t border-[var(--line-on-cream)] pt-10">
+            <div className="mt-16 border-t border-slate-200/80 pt-10">
               <div className="mb-6 flex items-center justify-between">
-                <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold">More work</h2>
-                <Link to="/work" className="inline-flex items-center gap-1 text-sm text-accent">All work <FiArrowUpRight /></Link>
+                <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold">More work</h2>
+                <Link to="/work" className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--color-accent)]">
+                  All work <FiArrowUpRight />
+                </Link>
               </div>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 {related.map((r) => (
-                  <Link key={r.id} to={`/work/${r.slug}`} data-cursor="link" className="group rounded-xl border border-[var(--line-on-cream)] p-5 transition-colors hover:border-[var(--color-accent)]">
-                    <span className="eyebrow text-accent">{r.category}</span>
-                    <p className="mt-2 font-[family-name:var(--font-display)] font-medium group-hover:text-[var(--color-accent)]">{r.title}</p>
+                  <Link
+                    key={r.id}
+                    to={`/work/${r.slug}`}
+                    className="card-float group rounded-2xl p-5 hover:-translate-y-0.5 hover:border-indigo-200"
+                  >
+                    <span className="eyebrow text-[var(--color-accent)]">{r.category}</span>
+                    <p className="mt-2 font-[family-name:var(--font-display)] font-bold text-[#0f172a] group-hover:text-[var(--color-accent)]">
+                      {r.title}
+                    </p>
                   </Link>
                 ))}
               </div>
@@ -146,7 +165,7 @@ export default function ProjectDetail() {
           )}
 
           <div className="mt-12">
-            <Link to="/work" className="inline-flex items-center gap-2 text-sm font-medium hover:text-[var(--color-accent)]">
+            <Link to="/work" className="inline-flex items-center gap-2 text-sm font-semibold text-[#0f172a] hover:text-[var(--color-accent)]">
               <FiArrowLeft /> Back to all work
             </Link>
           </div>

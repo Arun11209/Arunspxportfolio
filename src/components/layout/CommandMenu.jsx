@@ -1,70 +1,128 @@
 import { useEffect, useMemo, useState, useCallback } from "react";
+import { useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  FiHome, FiUser, FiCode, FiFolder, FiAward, FiMessageSquare, FiMail,
-  FiSun, FiMoon, FiGithub, FiLinkedin, FiDownload, FiCopy, FiSearch, FiCornerDownLeft,
+  FiHome,
+  FiFolder,
+  FiBookOpen,
+  FiUser,
+  FiBriefcase,
+  FiMail,
+  FiGithub,
+  FiLinkedin,
+  FiDownload,
+  FiCopy,
+  FiSearch,
+  FiCornerDownLeft,
 } from "react-icons/fi";
-import { useTheme } from "@/context/ThemeContext";
+import { FaWhatsapp } from "react-icons/fa";
 import { profile } from "@/data/profile";
+import { projects } from "@/data/projects";
+import { whatsappChatLink } from "@/lib/whatsapp";
 
-function scrollToSection(id) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  if (window.__lenis) window.__lenis.scrollTo(el, { offset: -80, duration: 1.2 });
-  else el.scrollIntoView({ behavior: "smooth" });
-}
+export default function CommandMenu({ open: controlledOpen, setOpen: controlledSetOpen }) {
+  const [internalOpen, setInternalOpen] = useState(false);
+  const open = controlledOpen !== undefined ? controlledOpen : internalOpen;
+  const setOpen = controlledSetOpen || setInternalOpen;
 
-export default function CommandMenu() {
-  const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
-  const { toggleTheme, isDark } = useTheme();
+  const [copied, setCopied] = useState(false);
+  const navigate = useNavigate();
 
   const commands = useMemo(
     () => [
-      { id: "home", label: "Go to Home", icon: FiHome, action: () => scrollToSection("home"), group: "Navigate" },
-      { id: "about", label: "Go to About", icon: FiUser, action: () => scrollToSection("about"), group: "Navigate" },
-      { id: "skills", label: "Go to Tech Stack", icon: FiCode, action: () => scrollToSection("tech-stack"), group: "Navigate" },
-      { id: "projects", label: "Go to Projects", icon: FiFolder, action: () => scrollToSection("projects"), group: "Navigate" },
-      { id: "achievements", label: "Go to Achievements", icon: FiAward, action: () => scrollToSection("achievements"), group: "Navigate" },
-      { id: "testimonials", label: "Go to Testimonials", icon: FiMessageSquare, action: () => scrollToSection("testimonials"), group: "Navigate" },
-      { id: "contact", label: "Go to Contact", icon: FiMail, action: () => scrollToSection("contact"), group: "Navigate" },
+      { id: "home", label: "Home", icon: FiHome, action: () => navigate("/"), group: "Navigate" },
+      { id: "work", label: "Work & Projects", icon: FiFolder, action: () => navigate("/work"), group: "Navigate" },
+      { id: "case-studies", label: "Case Studies", icon: FiBookOpen, action: () => navigate("/case-studies"), group: "Navigate" },
+      { id: "about", label: "About Arun", icon: FiUser, action: () => navigate("/about"), group: "Navigate" },
+      { id: "experience", label: "Experience & Education", icon: FiBriefcase, action: () => navigate("/experience"), group: "Navigate" },
+      { id: "contact", label: "Contact", icon: FiMail, action: () => navigate("/contact"), group: "Navigate" },
+      ...projects.slice(0, 5).map((p) => ({
+        id: p.id,
+        label: p.title,
+        icon: FiFolder,
+        action: () => navigate(`/work/${p.slug}`),
+        group: "Projects",
+      })),
       {
-        id: "theme",
-        label: isDark ? "Switch to Light Mode" : "Switch to Dark Mode",
-        icon: isDark ? FiSun : FiMoon,
-        action: toggleTheme,
+        id: "whatsapp",
+        label: "Chat on WhatsApp",
+        icon: FaWhatsapp,
+        action: () => window.open(whatsappChatLink, "_blank", "noopener,noreferrer"),
         group: "Actions",
       },
-      { id: "resume", label: "Download Resume", icon: FiDownload, action: () => window.open(profile.resumeUrl, "_blank"), group: "Actions" },
-      { id: "github", label: "Open GitHub Profile", icon: FiGithub, action: () => window.open(profile.github, "_blank"), group: "Actions" },
-      { id: "linkedin", label: "Open LinkedIn Profile", icon: FiLinkedin, action: () => window.open(profile.linkedin, "_blank"), group: "Actions" },
+      {
+        id: "resume",
+        label: "Download Tech / Full-Stack Resume (PDF)",
+        icon: FiDownload,
+        action: () => {
+          const a = document.createElement("a");
+          a.href = profile.resumeUrl;
+          a.download = profile.resumeFileName;
+          a.click();
+        },
+        group: "Actions",
+      },
+      {
+        id: "dm-resume",
+        label: "Download Digital Marketing Resume (PDF)",
+        icon: FiDownload,
+        action: () => {
+          const a = document.createElement("a");
+          a.href = profile.marketingResumeUrl;
+          a.download = profile.marketingResumeFileName;
+          a.click();
+        },
+        group: "Actions",
+      },
+      {
+        id: "github",
+        label: "Open GitHub",
+        icon: FiGithub,
+        action: () => window.open(profile.github, "_blank", "noopener,noreferrer"),
+        group: "Actions",
+      },
+      {
+        id: "linkedin",
+        label: "Open LinkedIn",
+        icon: FiLinkedin,
+        action: () => window.open(profile.linkedin, "_blank", "noopener,noreferrer"),
+        group: "Actions",
+      },
       {
         id: "email",
-        label: "Copy Email Address",
+        label: copied ? "Email Copied!" : `Copy Email (${profile.email})`,
         icon: FiCopy,
-        action: () => navigator.clipboard?.writeText(profile.email),
+        action: () => {
+          navigator.clipboard?.writeText(profile.email);
+          setCopied(true);
+          setTimeout(() => setCopied(false), 1800);
+        },
         group: "Actions",
       },
     ],
-    [isDark, toggleTheme]
+    [navigate, copied]
   );
 
   const filtered = useMemo(() => {
     if (!query.trim()) return commands;
     const q = query.toLowerCase();
-    return commands.filter((c) => c.label.toLowerCase().includes(q));
+    return commands.filter(
+      (c) => c.label.toLowerCase().includes(q) || c.group.toLowerCase().includes(q)
+    );
   }, [commands, query]);
 
   const close = useCallback(() => {
     setOpen(false);
     setQuery("");
     setActiveIndex(0);
-  }, []);
+  }, [setOpen]);
 
   const run = useCallback(
     (cmd) => {
-      cmd?.action?.();
+      if (!cmd) return;
+      cmd.action?.();
       close();
     },
     [close]
@@ -83,7 +141,7 @@ export default function CommandMenu() {
       if (e.key === "Escape") close();
       if (e.key === "ArrowDown") {
         e.preventDefault();
-        setActiveIndex((i) => Math.min(i + 1, filtered.length - 1));
+        setActiveIndex((i) => Math.min(i + 1, Math.max(filtered.length - 1, 0)));
       }
       if (e.key === "ArrowUp") {
         e.preventDefault();
@@ -96,7 +154,7 @@ export default function CommandMenu() {
     }
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [open, filtered, activeIndex, close, run]);
+  }, [open, filtered, activeIndex, close, run, setOpen]);
 
   useEffect(() => setActiveIndex(0), [query]);
 
@@ -104,7 +162,7 @@ export default function CommandMenu() {
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[150] flex items-start justify-center bg-black/60 backdrop-blur-sm px-4 pt-[12vh]"
+          className="fixed inset-0 z-[150] flex items-start justify-center bg-slate-900/40 px-4 pt-[12vh] backdrop-blur-sm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -114,28 +172,30 @@ export default function CommandMenu() {
             role="dialog"
             aria-modal="true"
             aria-label="Command menu"
-            initial={{ opacity: 0, y: -16, scale: 0.98 }}
+            initial={{ opacity: 0, y: -14, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -16, scale: 0.98 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
+            exit={{ opacity: 0, y: -12, scale: 0.98 }}
+            transition={{ duration: 0.18, ease: "easeOut" }}
             onClick={(e) => e.stopPropagation()}
-            className="glass w-full max-w-lg overflow-hidden rounded-2xl text-current shadow-2xl"
+            className="w-full max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-white text-[#0f172a] shadow-[0_32px_80px_-24px_rgba(15,23,42,0.35)]"
           >
-            <div className="flex items-center gap-3 border-b border-current/10 px-4 py-3">
-              <FiSearch className="text-current/50" />
+            <div className="flex items-center gap-3 border-b border-slate-100 px-4 py-3.5">
+              <FiSearch className="text-slate-400" />
               <input
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Type a command or search…"
-                className="w-full bg-transparent font-mono text-sm outline-none placeholder:text-current/40"
+                placeholder="Jump to a page, project, resume or WhatsApp…"
+                className="w-full bg-transparent text-sm outline-none placeholder:text-slate-400"
               />
-              <kbd className="rounded border border-current/15 px-1.5 py-0.5 font-mono text-[10px] text-current/50">esc</kbd>
+              <kbd className="rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px] text-slate-500">
+                esc
+              </kbd>
             </div>
 
             <div className="max-h-80 overflow-y-auto p-2">
               {filtered.length === 0 && (
-                <p className="px-3 py-6 text-center text-sm text-current/50">No matching commands.</p>
+                <p className="px-3 py-8 text-center text-sm text-slate-400">No matching commands.</p>
               )}
               {filtered.map((cmd, i) => {
                 const Icon = cmd.icon;
@@ -143,17 +203,21 @@ export default function CommandMenu() {
                 return (
                   <button
                     key={cmd.id}
+                    type="button"
                     onMouseEnter={() => setActiveIndex(i)}
                     onClick={() => run(cmd)}
-                    className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition-colors ${
-                      active ? "bg-white/10 text-[var(--color-accent-cyan)]" : "text-current/80"
+                    className={`flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm transition-colors ${
+                      active ? "bg-indigo-50 text-[var(--color-accent)]" : "text-slate-700 hover:bg-slate-50"
                     }`}
                   >
                     <span className="flex items-center gap-3">
-                      <Icon className="text-base" />
-                      {cmd.label}
+                      <Icon className="text-base opacity-80" />
+                      <span className="font-medium">{cmd.label}</span>
                     </span>
-                    {active && <FiCornerDownLeft className="text-xs opacity-60" />}
+                    <span className="flex items-center gap-2">
+                      <span className="text-[11px] text-slate-400">{cmd.group}</span>
+                      {active && <FiCornerDownLeft className="text-xs opacity-70" />}
+                    </span>
                   </button>
                 );
               })}

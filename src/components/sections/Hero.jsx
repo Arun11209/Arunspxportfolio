@@ -1,190 +1,185 @@
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { FiGithub, FiLinkedin, FiMail, FiMapPin, FiDownload, FiArrowRight, FiChevronDown } from "react-icons/fi";
-import { useTypewriter } from "@/hooks/useTypewriter";
-import { useGsapTextReveal } from "@/hooks/useGsapTextReveal";
-import { useGsapParallax } from "@/hooks/useGsapParallax";
+import { FiArrowRight, FiPlay, FiStar } from "react-icons/fi";
+import AuroraBackground from "@/components/layout/AuroraBackground";
+import CoverArt from "@/components/ui/CoverArt";
 import { profile } from "@/data/profile";
-import { buildWhatsAppLink } from "@/lib/whatsapp";
-import Button from "@/components/ui/Button";
-import logo from "@/assets/logo-mark.png";
 
-function scrollToSection(id) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  if (window.__lenis) window.__lenis.scrollTo(el, { offset: -76, duration: 1.2 });
-  else el.scrollIntoView({ behavior: "smooth" });
-}
+/**
+ * Airy, pastel-iridescent hero matching the uploaded mockup:
+ * - Floating R3F 3D iridescent geometry behind crisp headline typography
+ * - Inline real-life photo pill (`/assets/covers/hero-pill.jpg`)
+ * - Rounded dark CTA pill with soft purple underglow + white "Watch Reel" pill
+ * - Bottom-left avatar proof strip + CGPA rating badge
+ * - Bottom-right floating "Latest Launch: LUNA16 AI Medical Pipeline" card
+ */
 
-export default function Hero() {
-  const typed = useTypewriter(profile.taglineWords);
-  const whatsappLink = buildWhatsAppLink({ subject: "Let's talk", message: "Hi Arun, I'd love to chat about an opportunity." });
-  const headingRef = useGsapTextReveal({ delay: 0.35 });
-  const orbitParallaxRef = useGsapParallax({ distance: 50 });
+const PROOF_AVATARS = [
+  { src: "/assets/covers/dev-workspace.jpg", alt: "Full-stack engineering" },
+  { src: "/assets/covers/luna16.jpg", alt: "Medical AI pipeline" },
+  { src: "/assets/covers/film-studio.jpg", alt: "Video production" },
+];
 
+export default function Hero({ onWatchReel }) {
   return (
-    <section id="home" className="relative flex min-h-[100svh] items-center overflow-hidden pt-28 pb-20 lg:pt-24">
-      <div className="container-page grid w-full grid-cols-1 items-center gap-16 lg:grid-cols-[1.1fr_0.9fr]">
-        {/* Copy */}
-        <div>
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="glass mb-6 inline-flex items-center gap-2 rounded-full px-4 py-1.5"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-            </span>
-            <span className="font-mono text-xs text-current/70">{profile.availability}</span>
-          </motion.div>
+    <section className="relative flex min-h-[92vh] items-center overflow-hidden pt-28 pb-16 sm:pt-32 lg:pb-20">
+      <AuroraBackground />
 
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.08 }}
-            className="eyebrow text-[var(--color-accent-violet)]"
-          >
-            {profile.bootLine}
-          </motion.p>
-
-          <h1
-            ref={headingRef}
-            className="mt-4 font-[family-name:var(--font-display)] text-[13vw] leading-[0.95] font-semibold tracking-tight sm:text-6xl md:text-7xl lg:text-[5.2rem]"
-          >
-            Hi, I&apos;m
-            <br />
-            <span className="text-gradient">{profile.name}</span>
-          </h1>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.22 }}
-            className="mt-5 flex h-9 items-center font-[family-name:var(--font-mono)] text-lg text-current/70 sm:text-xl"
-          >
-            <span>{typed}</span>
-            <span className="ml-1 inline-block h-6 w-[2px] animate-blink bg-[var(--color-accent-cyan)]" />
-          </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
-            className="mt-6 max-w-xl text-base leading-relaxed text-current/60 md:text-lg"
-          >
-            {profile.shortBio}
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.38 }}
-            className="mt-9 flex flex-wrap items-center gap-4"
-          >
-            <Button variant="primary" size="lg" icon={<FiArrowRight />} onClick={() => scrollToSection("contact")} data-cursor="link">
-              Hire Me
-            </Button>
-            <Button
-              as="a"
-              href={whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="secondary"
-              size="lg"
-              data-cursor="link"
-            >
-              Let&apos;s Talk
-            </Button>
-            <Button as="a" href={profile.resumeUrl} download variant="ghost" size="lg" icon={<FiDownload />} iconPosition="left" data-cursor="link">
-              Resume
-            </Button>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.5 }}
-            className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-current/55"
-          >
-            <a href={profile.github} target="_blank" rel="noopener noreferrer" data-cursor="link" className="flex items-center gap-2 hover:text-[var(--color-accent-cyan)]">
-              <FiGithub /> GitHub
-            </a>
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" data-cursor="link" className="flex items-center gap-2 hover:text-[var(--color-accent-cyan)]">
-              <FiLinkedin /> LinkedIn
-            </a>
-            <a href={`mailto:${profile.email}`} data-cursor="link" className="flex items-center gap-2 hover:text-[var(--color-accent-cyan)]">
-              <FiMail /> {profile.email}
-            </a>
-            <span className="flex items-center gap-2">
-              <FiMapPin /> {profile.location}
-            </span>
-          </motion.div>
-        </div>
-
-        {/* Orbiting brand mark */}
+      <div className="container-page relative z-10 flex flex-col items-center text-center">
+        {/* Top identity pill */}
         <motion.div
-          ref={orbitParallaxRef}
-          initial={{ opacity: 0, scale: 0.85 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.2 }}
-          className="relative mx-auto hidden aspect-square w-full max-w-md items-center justify-center lg:flex"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55 }}
+          className="glass-pill mb-7 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-slate-700 sm:text-[13px]"
         >
-          <div className="absolute inset-0 rounded-full bg-[var(--color-accent-violet)]/20 blur-[100px]" />
+          <span className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.7)]" />
+          <span>{profile.badge}</span>
+          <span className="hidden text-slate-300 sm:inline">•</span>
+          <span className="hidden text-slate-500 sm:inline">{profile.educationTag}</span>
+        </motion.div>
 
-          <div className="absolute h-full w-full rounded-full border border-current/10 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
-          <div className="absolute h-[78%] w-[78%] rounded-full border border-dashed border-current/15" style={{ animation: "orbit 60s linear infinite" }} />
+        {/* Display headline with inline photo pill */}
+        <motion.h1
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-[920px] font-[family-name:var(--font-display)] text-[clamp(2.35rem,6.2vw,4.85rem)] font-bold leading-[1.06] tracking-[-0.035em] text-[#0f172a]"
+        >
+          <span className="block">Crafting high-impact</span>
 
-          {/* orbiting nodes */}
-          <motion.div className="absolute h-full w-full" animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 16, ease: "linear" }}>
-            <span className="absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 rounded-full bg-[var(--color-accent-cyan)] shadow-[0_0_16px_4px_var(--color-accent-cyan)]" />
-          </motion.div>
-          <motion.div className="absolute h-[78%] w-[78%]" animate={{ rotate: -360 }} transition={{ repeat: Infinity, duration: 22, ease: "linear" }}>
-            <span className="absolute left-0 top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-[var(--color-accent-violet)] shadow-[0_0_16px_4px_var(--color-accent-violet)]" />
-          </motion.div>
+          <span className="mt-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:gap-x-4">
+            <span
+              className="inline-flex h-[0.95em] w-[2.15em] shrink-0 overflow-hidden rounded-full border-2 border-white shadow-[0_14px_30px_-10px_rgba(15,23,42,0.28)]"
+              aria-hidden="true"
+            >
+              <CoverArt
+                src="/assets/covers/hero-pill.jpg"
+                alt="Creative collaboration studio"
+                loading="eager"
+              />
+            </span>
+            <span>
+              digital products with{" "}
+              <span className="font-editorial font-normal text-[#4338ca]">AI,</span>
+            </span>
+          </span>
 
-          <motion.div
-            className="relative flex h-56 w-56 items-center justify-center rounded-[2rem] glass p-3 animate-float sm:h-64 sm:w-64"
-          >
-            <img src={logo} alt="ARUN SPX007 emblem" className="h-full w-full rounded-[1.5rem] object-cover" />
-          </motion.div>
+          <span className="block">
+            code &amp;{" "}
+            <span className="font-editorial font-normal text-[#0f172a]">cinematic vision.</span>
+          </span>
+        </motion.h1>
 
-          {/* floating tech chips */}
-          <motion.span
-            className="glass absolute -left-4 top-6 rounded-xl px-3 py-2 font-mono text-xs animate-float-slow"
-            style={{ animationDelay: "-1s" }}
+        {/* Supporting copy */}
+        <motion.p
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.2 }}
+          className="mt-6 max-w-2xl text-[15px] leading-relaxed text-slate-600 sm:text-[17px]"
+        >
+          {profile.heroSupport}
+        </motion.p>
+
+        {/* Pill CTAs (dark pill with purple underglow + white outline pill) */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.3 }}
+          className="mt-9 flex flex-wrap items-center justify-center gap-3.5"
+        >
+          <Link
+            to="/work"
+            className="cta-pill-dark inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold hover:-translate-y-0.5 hover:bg-[#1e293b]"
           >
-            React.js
-          </motion.span>
-          <motion.span
-            className="glass absolute -right-6 bottom-16 rounded-xl px-3 py-2 font-mono text-xs animate-float-slow"
-            style={{ animationDelay: "-3s" }}
+            View Projects <FiArrowRight />
+          </Link>
+
+          <button
+            type="button"
+            onClick={onWatchReel}
+            className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white/90 px-6 py-3.5 text-sm font-semibold text-[#0f172a] shadow-[0_10px_28px_-14px_rgba(15,23,42,0.16)] backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-slate-300 hover:bg-white"
           >
-            TensorFlow
-          </motion.span>
-          <motion.span
-            className="glass absolute bottom-0 left-6 rounded-xl px-3 py-2 font-mono text-xs animate-float-slow"
-            style={{ animationDelay: "-5s" }}
+            <span className="flex h-5 w-5 items-center justify-center rounded-full border border-slate-300 text-[#0f172a]">
+              <FiPlay className="ml-0.5 text-[10px]" />
+            </span>
+            Watch Reel
+          </button>
+        </motion.div>
+
+        {/* Bottom row: Avatar proof strip (left) & floating Latest Launch card (right) */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.42 }}
+          className="mt-14 grid w-full max-w-[1060px] grid-cols-1 items-end gap-5 md:grid-cols-[auto_1fr_auto] lg:mt-16"
+        >
+          {/* Proof strip */}
+          <div className="glass-pill mx-auto flex flex-wrap items-center justify-center gap-4 rounded-2xl px-5 py-3.5 text-left md:mx-0 md:rounded-full">
+            <div className="flex -space-x-2.5">
+              {PROOF_AVATARS.map((av) => (
+                <div
+                  key={av.src}
+                  className="h-9 w-9 overflow-hidden rounded-full border-2 border-white shadow-sm"
+                >
+                  <CoverArt src={av.src} alt={av.alt} loading="eager" />
+                </div>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-5 divide-x divide-slate-200/80">
+              {profile.stats.map((st, idx) => (
+                <div key={st.label} className={idx > 0 ? "pl-5" : ""}>
+                  <p className="font-[family-name:var(--font-display)] text-lg font-bold leading-none text-[#0f172a]">
+                    {st.value}
+                  </p>
+                  <p className="mt-1 text-[11px] font-medium text-slate-500">{st.label}</p>
+                </div>
+              ))}
+              <div className="hidden items-center gap-1.5 pl-5 sm:flex">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-indigo-50 text-[var(--color-accent)]">
+                  <FiStar className="fill-current text-[11px]" />
+                </span>
+                <div>
+                  <p className="font-[family-name:var(--font-display)] text-sm font-bold leading-none text-[#0f172a]">
+                    {profile.rating.score} {profile.rating.scale}
+                  </p>
+                  <p className="mt-0.5 text-[10px] text-slate-500">{profile.rating.note}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="hidden md:block" />
+
+          {/* Floating Latest Launch card (Morrow/mockup framed card) */}
+          <Link
+            to="/work/luna16-lung-nodule-pipeline"
+            className="card-float group mx-auto w-full max-w-[270px] overflow-hidden rounded-2xl p-2.5 text-left hover:-translate-y-1 md:mx-0"
           >
-            Python
-          </motion.span>
+            <div className="aspect-[16/10] w-full overflow-hidden rounded-xl border border-slate-100">
+              <CoverArt
+                src="/assets/covers/luna16.jpg"
+                alt="LUNA16 diagnostic workstation"
+                loading="eager"
+                imgClassName="group-hover:scale-105"
+              />
+            </div>
+            <div className="px-1.5 pt-2.5 pb-1">
+              <p className="flex items-center justify-between text-[11px] font-medium text-slate-500">
+                <span>Latest Launch</span>
+                <span className="rounded-full bg-indigo-50 px-2 py-0.5 font-mono text-[10px] text-[var(--color-accent)]">
+                  AI / ML
+                </span>
+              </p>
+              <p className="mt-1 flex items-center justify-between font-[family-name:var(--font-display)] text-sm font-bold text-[#0f172a]">
+                <span>LUNA16 AI Medical Pipeline</span>
+                <FiArrowRight className="shrink-0 text-xs text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--color-accent)]" />
+              </p>
+            </div>
+          </Link>
         </motion.div>
       </div>
-
-      <motion.button
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 0.8 }}
-        onClick={() => scrollToSection("about")}
-        data-cursor="link"
-        aria-label="Scroll to About section"
-        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-current/40 sm:flex"
-      >
-        <span className="eyebrow">Scroll</span>
-        <motion.span animate={{ y: [0, 6, 0] }} transition={{ repeat: Infinity, duration: 1.6 }}>
-          <FiChevronDown />
-        </motion.span>
-      </motion.button>
     </section>
   );
 }

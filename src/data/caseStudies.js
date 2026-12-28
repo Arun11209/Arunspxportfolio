@@ -1,55 +1,140 @@
-// Case studies — editorial, strategy-led write-ups of real work. Only
-// sections with genuine content are rendered (empty fields are skipped by
-// the detail page). No performance figures are claimed; where results aren't
-// documented, "Project Learnings" captures the takeaways instead.
+// Case studies — editorial, strategy-led write-ups with real local covers.
 
 export const caseStudies = [
   {
-    id: "cs-tiri",
-    slug: "tiri-systems-digital-brand",
-    title: "TIRI Systems — Digital Brand & Website Activities",
-    client: "TIRI Systems",
-    year: "2026 – Present",
-    category: "Brand & Website",
+    id: "cs-luna16",
+    slug: "luna16-medical-imaging-pipeline",
+    title: "LUNA16 — Lung Nodule Segmentation & Classification",
+    client: "Academic Research Project · GLA University",
+    year: "2026",
+    category: "AI & Computer Vision",
+    coverImage: "/assets/covers/luna16.jpg",
     summary:
-      "Running website optimisation, SEO, content and social media together in a single marketing-and-development role.",
+      "Architecting a medical CT imaging workflow comparing ResNet-UNet and SwinUNETR for lung nodule segmentation and malignancy classification.",
     overview:
-      "At TIRI Systems I sit across both sides of the digital presence — the website itself and the marketing that points to it. That means the site and the channels are optimised as one system rather than handed between teams.",
+      "Thoracic CT scans contain tiny nodules surrounded by complex lung tissue and vessels. This project builds a reproducible deep-learning pipeline on the public LUNA16 dataset to separate candidate nodules cleanly and classify risk patterns.",
     context:
-      "A growing business whose website and social channels both needed consistent attention: the site had to stay fast, well-structured and search-friendly, while the social channels needed a steady stream of on-brand content.",
+      "As part of my BCA (Data Science) work, I wanted to go beyond tabular ML into full medical imaging preprocessing, volumetric patch handling and transformer-based segmentation.",
     challenge:
-      "Keep a live website healthy and optimised while simultaneously planning and producing marketing content — without the two drifting out of sync.",
+      "Severe class imbalance between nodule voxels and background air/tissue, high memory cost of 3D CT volumes, and keeping patient-level splits leakage-free.",
     objective:
-      "Improve online visibility, engagement and website experience by coordinating development and marketing work under one roof.",
+      "Build a modular training and evaluation workflow comparing convolutional (ResNet-UNet) and hybrid transformer (SwinUNETR) encoders under consistent splits.",
     audience:
-      "Prospective customers and partners discovering TIRI Systems through search and social, plus returning visitors landing on the website.",
+      "ML researchers, faculty reviewers and healthcare-AI engineering teams evaluating end-to-end computer vision discipline.",
     strategy: [
-      "Treat the website and social channels as one funnel — optimise the destination, then feed it with consistent content.",
-      "Build SEO into the site structure: meta titles, meta descriptions, keyword and content optimisation.",
-      "Keep social content brand-aligned and regular across LinkedIn and Instagram.",
-      "Support paid activity with keyword research and performance monitoring.",
+      "Normalize CT Hounsfield Units and crop balanced positive/negative lung patches.",
+      "Establish a fast, verifiable ResNet-UNet baseline before scaling to SwinUNETR.",
+      "Pair Dice + Binary Cross-Entropy loss to counter severe pixel imbalance.",
+      "Document assumptions transparently — benchmark/research scope only, not clinical diagnosis.",
     ],
     execution: [
-      "Maintained and optimised the website using HTML, CSS, JavaScript and modern web tooling.",
-      "Ran on-page SEO: keyword optimisation, meta titles and descriptions, content optimisation and search-visibility improvements.",
-      "Created and managed social content, captions and marketing creatives for LinkedIn and Instagram.",
-      "Assisted with Google Ads / PPC campaign planning and keyword research.",
-      "Monitored website and campaign performance with available analytics and reporting tools.",
+      "Prepared DICOM/MHD scan parsing and coordinate annotation alignment in Python.",
+      "Implemented ResNet-UNet and SwinUNETR pipelines using PyTorch and TensorFlow utilities.",
+      "Tracked training loss, Dice overlap and classification curves across epochs.",
+      "Designed a crisp dark-mode diagnostic presentation concept for portfolio walkthroughs.",
+    ],
+    deliverables: [
+      "Preprocessing & patch-generation scripts",
+      "ResNet-UNet & SwinUNETR model architectures",
+      "Evaluation & visualization notebooks",
+      "Portfolio case-study documentation",
+    ],
+    tools: ["PyTorch", "TensorFlow", "ResNet-UNet", "SwinUNETR", "Python", "OpenCV"],
+    platforms: ["Google Colab", "Jupyter", "Research Demo"],
+    learnings: [
+      "Data preprocessing quality and patient-level splitting matter more than chasing deeper backbones.",
+      "Hybrid Dice/BCE losses stabilize tiny-target segmentation dramatically better than BCE alone.",
+    ],
+    relatedProjects: ["luna16-lung-nodule-pipeline", "eurosat-land-use-classification"],
+  },
+  {
+    id: "cs-eurosat",
+    slug: "eurosat-hybrid-cnn-vit",
+    title: "EuroSAT — Hybrid CNN + Cross-Attention ViT",
+    client: "Remote Sensing Research",
+    year: "2026",
+    category: "Deep Learning",
+    coverImage: "/assets/covers/eurosat.jpg",
+    summary:
+      "Combining local convolutional edge detectors with global Cross-Attention Vision Transformers to classify Sentinel-2 land-use imagery.",
+    overview:
+      "Satellite land-use patches often share similar colour palettes — distinguishing annual crops from pastures or highways from rivers requires both fine edge textures and global context.",
+    context:
+      "EuroSAT provides 10 Sentinel-2 land-use classes. Pure CNNs excel at local texture while Vision Transformers excel at global relationships across the tile.",
+    challenge:
+      "Fuse convolutional and transformer representations cleanly without overfitting on medium-resolution RGB satellite tiles.",
+    objective:
+      "Design a Hybrid CNN + Cross-Attention ViT architecture and evaluate per-class confusion patterns against a standalone CNN baseline.",
+    audience:
+      "Computer vision practitioners and geospatial ML teams.",
+    strategy: [
+      "Extract multi-scale spatial features with a lightweight CNN stem.",
+      "Use Cross-Attention blocks so patch tokens query global structural context.",
+      "Apply rotation/flip augmentations reflecting satellite orientation invariance.",
+    ],
+    execution: [
+      "Built stratified train/val/test dataloaders over EuroSAT's 10 classes.",
+      "Implemented the hybrid architecture in PyTorch with mixed-precision training.",
+      "Generated normalized confusion matrices to inspect hard class pairs.",
+    ],
+    deliverables: [
+      "EuroSAT augmentation & loader module",
+      "Hybrid CNN + Cross-Attention ViT code",
+      "Baseline vs. hybrid evaluation report",
+    ],
+    tools: ["PyTorch", "Vision Transformer", "CNN", "NumPy", "Matplotlib"],
+    platforms: ["Google Colab", "Jupyter Notebook"],
+    learnings: [
+      "Domain-specific augmentations (90° rotations, flips) yield free generalization on nadir imagery.",
+      "Cross-attention bridges local texture and global geometry more efficiently than heavy plain ViTs.",
+    ],
+    relatedProjects: ["eurosat-land-use-classification", "alexa-review-sentiment-analysis"],
+  },
+  {
+    id: "cs-tiri",
+    slug: "tiri-systems-digital-brand",
+    title: "Tiri Innovative — Brand Film, Web & Digital Growth",
+    client: "TIRI Systems / Tiri Innovative",
+    year: "2026 – Present",
+    category: "Brand & Video",
+    coverImage: "/assets/covers/film-studio.jpg",
+    summary:
+      "Running website optimisation, SEO, social media and commercial brand films together in one integrated growth-and-development role.",
+    overview:
+      "At TIRI Systems I sit across both sides of the digital presence — the website itself, the SEO/social campaigns driving traffic to it, and the brand video assets that make people stop scrolling.",
+    context:
+      "A growing brand needing cohesive execution across web performance, search discoverability and visual storytelling — without agency hand-off friction.",
+    challenge:
+      "Keep a live website optimised while simultaneously shipping regular social content and high-impact commercial reels.",
+    objective:
+      "Build consistent brand authority, cleaner search visibility and engaging commercial video content across LinkedIn, Instagram and web.",
+    audience:
+      "Prospective customers, partners and business buyers discovering Tiri through search and social video.",
+    strategy: [
+      "Treat the website, SEO and social video as one unified funnel.",
+      "Build on-page SEO directly into site markup, titles, descriptions and content.",
+      "Keep brand film & AI promo edits tight, authentic and readable with sound off.",
+      "Support paid campaigns with intent-driven keyword research.",
+    ],
+    execution: [
+      "Maintained and optimised website pages in HTML, CSS, JavaScript and modern web tooling.",
+      "Executed on-page SEO and metadata upgrades across key landing pages.",
+      "Produced the Tiri Systems 16:9 brand film plus promo concepts aligned with commercial reel work (including Makphalt & Fanbe styles).",
+      "Managed social content, captions and analytics reporting.",
     ],
     deliverables: [
       "Optimised, maintained website",
-      "On-page SEO across key pages",
-      "Ongoing social content & creatives",
-      "Google Ads campaign support",
-      "Performance monitoring",
+      "Tiri Systems 16:9 brand film",
+      "On-page SEO & social content calendar",
+      "Google Ads keyword research & monitoring",
     ],
-    tools: ["HTML / CSS / JS", "SEO", "Google Ads", "Analytics"],
+    tools: ["HTML / CSS / JS", "SEO", "Google Ads", "Video Editing", "Analytics"],
     platforms: ["Website", "LinkedIn", "Instagram"],
     learnings: [
-      "Owning both the site and the marketing removes hand-off friction and keeps SEO and content consistent.",
-      "A regular content cadence matters more than one-off pushes for sustained visibility.",
+      "Owning both code and creative eliminates hand-off friction and keeps brand messaging razor consistent.",
+      "Sound-optional pacing and crisp hooks significantly improve feed retention.",
     ],
-    relatedProjects: ["tiri-systems-digital-marketing", "tiri-systems-brand-film"],
+    relatedProjects: ["tiri-systems-brand-film", "tiri-systems-digital-marketing"],
   },
   {
     id: "cs-webninjaz",
@@ -57,136 +142,83 @@ export const caseStudies = [
     title: "Webninjaz Technology — Frontend Development Internship",
     client: "Webninjaz Technology Pvt. Ltd.",
     year: "Sep 2025 – Feb 2026",
-    category: "Web Development",
+    category: "Full-Stack & Web",
+    coverImage: "/assets/covers/dev-workspace.jpg",
     summary:
-      "Six months building responsive front-end interfaces in React.js inside a working development team.",
+      "Six months building responsive React.js front-end interfaces inside a production engineering team.",
     overview:
-      "My internship at Webninjaz Technology was where I learned to ship front-end work the way a team does it — components, reviews, version control and real fixes on real websites.",
+      "My internship at Webninjaz Technology sharpened how I ship front-end work in a team environment — modular components, Git workflows, responsive QA and real client deadlines.",
     context:
-      "A web development company delivering websites and web applications, where front-end quality — responsiveness, usability and clean implementation — directly shapes how the finished product feels.",
+      "A web development agency delivering custom websites and apps where responsiveness, speed and clean markup define client quality.",
     challenge:
-      "Move from building alone to contributing inside a team's codebase and workflow, while keeping interfaces responsive and user-friendly across devices.",
+      "Transition from solo builds to contributing reliable, reviewable features inside shared production repositories.",
     objective:
-      "Implement front-end features reliably, improve responsiveness and usability, and work cleanly within the team's Git-based development process.",
+      "Implement responsive interfaces cleanly, fix UI issues quickly and collaborate smoothly through Git/GitHub.",
     audience:
-      "End users of the websites and web applications being built — on desktop and, increasingly, on mobile.",
+      "End users across desktop and mobile devices.",
     strategy: [
-      "Build responsive layouts first, so every screen works from mobile up.",
-      "Use reusable React.js components rather than one-off markup.",
-      "Keep changes small and trackable through Git and GitHub.",
-      "Work closely with the development team to resolve issues early.",
+      "Design mobile-first layouts and reusable React components.",
+      "Keep PRs focused, readable and easy for reviewers to verify.",
+      "Test breakpoints and interactive states before merging.",
     ],
     execution: [
-      "Worked on front-end development using React.js, HTML, CSS and JavaScript.",
-      "Assisted in developing responsive and user-friendly websites and web applications.",
-      "Collaborated with the development team to implement features and resolve technical issues.",
-      "Used Git and GitHub for version control, repository management and development workflows.",
-      "Supported improvements to website responsiveness, functionality and overall user experience.",
+      "Built responsive front-end features using React.js, HTML, CSS and JavaScript.",
+      "Collaborated with team developers to debug layout and state issues.",
+      "Managed version control and branching through Git and GitHub.",
     ],
     deliverables: [
-      "Responsive front-end interfaces",
-      "React.js components and pages",
-      "Feature implementation and fixes",
-      "Responsiveness and UX improvements",
+      "Responsive React.js components & pages",
+      "Bug fixes & usability enhancements",
+      "Clean Git/GitHub commit history",
     ],
     tools: ["React.js", "HTML", "CSS", "JavaScript", "Git", "GitHub"],
     platforms: ["Website", "Web Applications"],
     learnings: [
-      "Team workflow — version control, collaboration and review — matters as much as the code itself.",
-      "Front-end skill is a marketing advantage: knowing how a page is built makes it far easier to optimise it for search and conversion later.",
+      "Engineering discipline makes marketing optimisation faster — you already know how the DOM and bundle behave.",
     ],
     relatedProjects: ["webninjaz-frontend-development", "business-blog-content-platform"],
   },
   {
-    id: "cs-seo-website",
-    slug: "seo-website-optimisation",
-    title: "SEO & Website Optimisation Project",
-    client: "Business Website",
-    year: "2025 – 2026",
-    category: "SEO & Content",
-    summary:
-      "Building a responsive business website with on-page SEO and clean structure designed for search visibility from the first commit.",
-    overview:
-      "A ground-up build where SEO and usability were design constraints, not afterthoughts — a site that reads well for both people and search engines.",
-    context:
-      "A business website that needed to be fast, responsive and discoverable, with content structured so search engines could understand it.",
-    challenge:
-      "Deliver a site that ranks for the right terms and stays easy to use on mobile, without over-engineering it.",
-    objective:
-      "Support search-engine visibility and a clean user experience through structure, content and on-page SEO.",
-    audience:
-      "People searching for the business's products or services, mostly on mobile.",
-    strategy: [
-      "Design the information structure and URLs around how people search.",
-      "Optimise titles, meta descriptions, headings and keyword placement on every page.",
-      "Write content for readability first, search second — so both improve together.",
-      "Tune layouts for mobile responsiveness and fast navigation.",
-    ],
-    execution: [
-      "Developed and maintained the site in HTML, CSS and JavaScript.",
-      "Implemented on-page SEO: optimised page titles, meta descriptions, headings, URLs and keyword placement.",
-      "Improved content structure and readability to support visibility and UX.",
-      "Optimised layouts for mobile responsiveness, usability and faster navigation.",
-    ],
-    deliverables: [
-      "Responsive business website",
-      "Full on-page SEO implementation",
-      "Improved content structure",
-      "Mobile-optimised layouts",
-    ],
-    tools: ["HTML", "CSS", "JavaScript", "SEO"],
-    platforms: ["Website"],
-    learnings: [
-      "On-page SEO is far cheaper to do during the build than to retrofit afterwards.",
-      "Clean heading and URL structure helps both ranking and the reader at once.",
-    ],
-    relatedProjects: ["seo-optimized-business-website", "business-blog-content-platform"],
-  },
-  {
-    id: "cs-dm-campaign",
-    slug: "digital-marketing-campaign",
-    title: "Digital Marketing Campaign",
-    client: "Campaign Project",
+    id: "cs-alexa",
+    slug: "alexa-review-sentiment-case-study",
+    title: "Alexa Review Sentiment Analysis — Flask & CatBoost",
+    client: "Data Science & NLP Project",
     year: "2025",
-    category: "Campaign Strategy",
+    category: "NLP & Backend",
+    coverImage: "/assets/covers/analytics-workspace.jpg",
     summary:
-      "An end-to-end campaign across search and social — audience and keyword research through content creation and measurement.",
+      "Packaging a CatBoost sentiment classifier behind a lightweight Flask web service for instant customer-feedback analysis.",
     overview:
-      "A full campaign loop built to practise the complete discipline: define the audience and objective, research intent, create channel-specific content, and read the results back.",
+      "Customer review streams contain rich signal for product and marketing teams, but reading thousands of entries manually doesn't scale.",
     context:
-      "A project to plan and execute digital marketing across search and social for a defined audience and business objective.",
+      "A practical NLP build connecting preprocessing, gradient-boosted classification and web API serving.",
     challenge:
-      "Run one coherent message across several channels with different formats and audiences, and actually measure whether it worked.",
+      "Handle noisy short reviews, slang and skewed star-rating distributions cleanly.",
     objective:
-      "Improve online visibility, audience engagement and website traffic through coordinated search and social activity.",
+      "Train an accurate, fast sentiment model and expose it through a simple Flask endpoint.",
     audience:
-      "A defined target audience segmented by the platforms they use — search, LinkedIn, Instagram and Facebook.",
+      "Product managers, analysts and marketers auditing customer sentiment.",
     strategy: [
-      "Start from the audience and objective, not the channel.",
-      "Research keywords that match search intent for both SEO and paid.",
-      "Create channel-specific content and copy rather than reposting one message everywhere.",
-      "Use performance data to evaluate and refine.",
+      "Perform thorough EDA on rating skew and review lengths.",
+      "Clean text consistently between training and inference.",
+      "Compare baseline classifiers with CatBoost for strong tabular/TF-IDF performance.",
     ],
     execution: [
-      "Planned campaigns across search and social based on audience and objectives.",
-      "Performed keyword research for SEO and paid advertising.",
-      "Created promotional content and social copy for LinkedIn, Instagram and Facebook.",
-      "Applied SEO, PPC and social concepts to improve visibility and engagement.",
-      "Used performance data and basic reporting to evaluate effectiveness and spot optimisation opportunities.",
+      "Cleaned and vectorized Alexa reviews in Python.",
+      "Trained and serialized the CatBoost model pipeline.",
+      "Built a Flask web interface accepting live text input and returning sentiment labels.",
     ],
     deliverables: [
-      "Cross-channel campaign plan",
-      "Keyword research for SEO & PPC",
-      "Platform-specific social copy",
-      "Performance evaluation & reporting",
+      "NLP preprocessing pipeline",
+      "Serialized CatBoost classifier",
+      "Flask web API & UI",
     ],
-    tools: ["SEO", "Google Ads / PPC", "Social Media Marketing"],
-    platforms: ["Search", "LinkedIn", "Instagram", "Facebook"],
+    tools: ["Python", "Flask", "CatBoost", "Scikit-learn", "NLP"],
+    platforms: ["Web API", "Jupyter"],
     learnings: [
-      "Audience-first planning produces tighter, more relevant content than channel-first.",
-      "Even basic reporting changes decisions — measurement is part of the campaign, not an add-on.",
+      "Consistent preprocessing between notebook training and Flask inference prevents silent prediction drift.",
     ],
-    relatedProjects: ["digital-marketing-campaign-project", "tiri-systems-digital-marketing"],
+    relatedProjects: ["alexa-review-sentiment-analysis", "seo-optimized-business-website"],
   },
 ];
 

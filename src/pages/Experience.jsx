@@ -8,26 +8,37 @@ import ExperienceTimeline from "@/components/experience/ExperienceTimeline";
 import { experience, extraCurricular } from "@/data/experience";
 
 export default function Experience() {
-  useSetNavTone("cream");
+  useSetNavTone("light");
   return (
     <PageTransition>
       <Helmet>
-        <title>Experience — Arun Gupta | Web & Digital Marketing</title>
-        <meta name="description" content="Professional experience of Arun Gupta — Web Development & Digital Marketing Associate at TIRI Systems and Web Development Intern at Webninjaz Technology." />
+        <title>Experience — Arun Gupta | Web &amp; Digital Marketing</title>
+        <meta
+          name="description"
+          content="Professional experience of Arun Gupta — Web Development & Digital Marketing Associate at TIRI Systems and Web Development Intern at Webninjaz Technology."
+        />
         <link rel="canonical" href="https://arunspx007portfolio.netlify.app/experience" />
       </Helmet>
 
-      <div className="surface-cream min-h-screen pt-32">
-        <section className="container-page">
-          <Reveal><span className="eyebrow text-accent">Experience</span></Reveal>
-          <Reveal delay={0.08}>
-            <h1 className="display-xl mt-4 text-5xl sm:text-6xl md:text-7xl">Where I've worked.</h1>
-          </Reveal>
-          <Reveal delay={0.16}>
-            <p className="mt-6 max-w-2xl text-lg text-current/65">
-              Two roles at the intersection of web development and digital marketing — building and optimising websites, then driving the SEO, content and campaigns that bring people to them.
-            </p>
-          </Reveal>
+      <div className="min-h-screen bg-[#fafbfd] text-[#0f172a]">
+        <section className="hero-pastel-wash relative overflow-hidden pt-32 pb-16 sm:pt-36">
+          <div className="hairline-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+          <div className="container-page relative">
+            <Reveal>
+              <span className="eyebrow text-[var(--color-accent)]">Experience</span>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <h1 className="display-xl mt-3 text-4xl sm:text-6xl">
+                Where I&apos;ve{" "}
+                <span className="font-editorial font-normal text-[#4338ca]">worked.</span>
+              </h1>
+            </Reveal>
+            <Reveal delay={0.14}>
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+                Two roles at the intersection of full-stack web engineering and digital growth — building fast sites, then driving SEO, content and commercial video to them.
+              </p>
+            </Reveal>
+          </div>
         </section>
 
         <section className="container-page py-16">
@@ -39,11 +50,11 @@ export default function Experience() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {extraCurricular.map((e) => (
               <Reveal key={e}>
-                <div className="flex items-start gap-3 rounded-2xl border border-[var(--line-on-cream)] p-6">
-                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent)]/10 text-[var(--color-accent)]">
+                <div className="card-float flex items-start gap-3.5 rounded-2xl p-6">
+                  <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-[var(--color-accent)]">
                     <FiAward />
                   </span>
-                  <p className="leading-relaxed text-current/80">{e}</p>
+                  <p className="leading-relaxed text-slate-700">{e}</p>
                 </div>
               </Reveal>
             ))}

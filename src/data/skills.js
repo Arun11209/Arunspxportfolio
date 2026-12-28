@@ -1,28 +1,43 @@
-// Skills grouped for a marketing-first portfolio. Icon values are string
-// keys resolved against src/lib/iconMap.jsx. No fake proficiency %.
+// Skills grouped across Full-Stack, Data Science/ML, Digital Marketing & Tools.
 
 export const skillGroups = [
   {
     id: "web-development",
-    title: "Web Development",
+    title: "Full-Stack Web Development",
     items: [
-      { name: "HTML", icon: "FaHtml5" },
-      { name: "CSS", icon: "FaCss3Alt" },
-      { name: "JavaScript", icon: "SiJavascript" },
       { name: "React.js", icon: "FaReact" },
       { name: "Node.js", icon: "FaNodeJs" },
       { name: "Express.js", icon: "SiExpress" },
-      { name: "TailwindCSS", icon: "SiTailwindcss" },
+      { name: "Tailwind CSS", icon: "SiTailwindcss" },
+      { name: "JavaScript", icon: "SiJavascript" },
+      { name: "HTML5", icon: "FaHtml5" },
+      { name: "CSS3", icon: "FaCss3Alt" },
+      { name: "MySQL / PostgreSQL / MongoDB", icon: "TbSql" },
     ],
   },
   {
     id: "analytics",
-    title: "Analytics & Productivity",
+    title: "Data Science & AI / ML",
     items: [
-      { name: "Excel", icon: "FaFileExcel" },
-      { name: "Power BI", icon: "FaChartPie" },
       { name: "Python", icon: "SiPython" },
+      { name: "PyTorch / TensorFlow", icon: "SiJupyter" },
+      { name: "ResNet-UNet / SwinUNETR", icon: "SiGooglecolab" },
+      { name: "CatBoost / Flask", icon: "FaChartPie" },
       { name: "SQL", icon: "TbSql" },
+      { name: "Power BI", icon: "FaChartPie" },
+      { name: "Excel", icon: "FaFileExcel" },
+    ],
+  },
+  {
+    id: "digital-marketing",
+    title: "Digital Marketing & Video",
+    items: [
+      { name: "SEO", icon: "FiSearch" },
+      { name: "On-Page SEO", icon: "FiFileText" },
+      { name: "Keyword Research", icon: "FiKey" },
+      { name: "Content Marketing", icon: "FiEdit3" },
+      { name: "Google Ads / PPC", icon: "SiGoogleads" },
+      { name: "Social Media & Reels", icon: "FiShare2" },
     ],
   },
   {
@@ -36,25 +51,27 @@ export const skillGroups = [
       { name: "Google Colab", icon: "SiGooglecolab" },
     ],
   },
-  {
-    id: "digital-marketing",
-    title: "Digital Marketing",
-    items: [
-      { name: "SEO", icon: "FiSearch" },
-      { name: "On-Page SEO", icon: "FiFileText" },
-      { name: "Keyword Research", icon: "FiKey" },
-      { name: "Content Marketing", icon: "FiEdit3" },
-      { name: "Google Ads / PPC", icon: "SiGoogleads" },
-      { name: "Social Media Marketing", icon: "FiShare2" },
-    ],
-  },
 ];
 
-// Scrolling toolbox band
 export const techMarquee = [
-  "HTML", "CSS", "JavaScript","Node.js", "Express.js",
-  "React.js", "On-Page SEO", "Keyword Research", "Analytics", "Power BI",
-  "Campaign Planning", "UX & Conversion", "Competitor Analysis", "SEO", "Google Ads", "Content Strategy", "Social Media", "Brand Positioning"
+  "React.js",
+  "Node.js",
+  "Express.js",
+  "Tailwind CSS",
+  "MySQL",
+  "MongoDB",
+  "PostgreSQL",
+  "PyTorch",
+  "TensorFlow",
+  "SwinUNETR",
+  "Cross-Attention ViT",
+  "CatBoost",
+  "Flask",
+  "Appwrite",
+  "SEO & Analytics",
+  "Google Ads",
+  "Commercial Reels",
+  "AI Promos",
 ];
 
 export const nonTechnicalSkills = [
@@ -62,10 +79,9 @@ export const nonTechnicalSkills = [
   "Critical Thinking",
   "Adaptability",
   "Communication",
-  "Creativity",
+  "Creative Direction",
 ];
 
-// Certifications — from resume
 export const certifications = [
   {
     title: "Complete Digital Marketing 2025: SEO, Ads, Social and More",

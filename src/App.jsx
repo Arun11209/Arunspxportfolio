@@ -4,13 +4,13 @@ import { AnimatePresence } from "framer-motion";
 import { NavThemeProvider } from "@/context/NavTheme";
 import { useLenis } from "@/hooks/useLenis";
 import Loader from "@/components/layout/Loader";
-import CustomCursor from "@/components/layout/CustomCursor";
 import ScrollProgress from "@/components/layout/ScrollProgress";
 import ScrollToTop from "@/components/layout/ScrollToTop";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import FloatingSocialBar from "@/components/layout/FloatingSocialBar";
 import BackToTop from "@/components/layout/BackToTop";
+import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
+import CommandMenu from "@/components/layout/CommandMenu";
 
 import Home from "@/pages/Home";
 const Work = lazy(() => import("@/pages/Work"));
@@ -26,7 +26,7 @@ function AnimatedRoutes() {
   const location = useLocation();
   return (
     <AnimatePresence mode="wait">
-      <Suspense fallback={<div className="min-h-[60vh]" />}>
+      <Suspense fallback={<div className="min-h-[60vh] bg-[#fafbfd]" />}>
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Home />} />
           <Route path="/work" element={<Work />} />
@@ -45,21 +45,19 @@ function AnimatedRoutes() {
 
 export default function App() {
   useLenis();
-  // Intro loader: plays 0 → 100% once per full page load, then the site
-  // mounts underneath so the hero animates in as the curtain lifts.
   const [loading, setLoading] = useState(true);
+  const [cmdOpen, setCmdOpen] = useState(false);
   const handleLoaded = useCallback(() => setLoading(false), []);
 
   return (
     <NavThemeProvider>
       <AnimatePresence>{loading && <Loader key="loader" onDone={handleLoaded} />}</AnimatePresence>
 
-      <div className="cursor-active relative min-h-screen">
-        <CustomCursor />
+      <div className="relative min-h-screen bg-[#fafbfd] text-[#0f172a]">
         <ScrollProgress />
         <ScrollToTop />
-        <Navbar />
-        <FloatingSocialBar />
+        <Navbar onOpenCommand={() => setCmdOpen(true)} />
+        <CommandMenu open={cmdOpen} setOpen={setCmdOpen} />
 
         <main className="min-h-screen">
           {!loading && <AnimatedRoutes />}
@@ -67,6 +65,8 @@ export default function App() {
 
         <Footer />
         <BackToTop />
+        {/* Persistent WhatsApp button visible on every page */}
+        <FloatingWhatsApp />
       </div>
     </NavThemeProvider>
   );
