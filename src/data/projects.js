@@ -101,6 +101,38 @@ export const projects = [
     metricNote: "Research experiment evaluated on standard EuroSAT 10-class benchmark.",
   },
   {
+    id: "pr-priya-makeup-studio",
+    slug: "priya-makeup-studio-website",
+    title: "Priya Makeup Studio — Bridal Website",
+    category: "Website Development",
+    featured: true,
+    subtitle: "Multi-Page Next.js Bridal Studio Site, Local SEO & WhatsApp Booking",
+    description:
+      "Multi-page luxury bridal makeover and beauty studio website for Priya Makeup Studio (Mainpuri), built with Next.js App Router, Tailwind CSS, local JSON-LD SEO, a searchable service catalogue, bridal gallery lightbox, and WhatsApp booking flows.",
+    objective:
+      "Give Mainpuri's women-only bridal studio (led by Director Archana Srivastav) a refined web presence showcasing 96+ catalogued services while turning local bridal inquiries straight into WhatsApp and phone bookings.",
+    strategy:
+      "Pair an editorial warm-ivory and champagne-gold aesthetic with bilingual English/Devanagari branding, mobile-first quick actions (Call, WhatsApp, Directions), schema.org BeautySalon structured data, and zero-friction pre-filled WhatsApp CTAs.",
+    execution:
+      "Built 5 Next.js App Router routes (Home, Services, Gallery, About, Contact) with Tailwind CSS, query-param category routing, live service search with Economy/Premium tier toggles and collapsible groups, a keyboard-navigable lookbook lightbox, Google Maps embed with Plus Code copy, and a client-side appointment request builder routing to WhatsApp or email.",
+    deliverables: [
+      "5-route Next.js App Router site (Home, Services, Gallery, About, Contact)",
+      "Searchable 96+ service catalogue with Economy/Premium filters & accordions",
+      "9-look bridal gallery with keyboard-accessible lightbox & WhatsApp CTAs",
+      "Appointment request builder, floating concierge widget & mobile quick bar",
+      "Local SEO with schema.org BeautySalon JSON-LD, bilingual branding & Maps pin",
+    ],
+    tools: ["Next.js", "React", "Tailwind CSS", "Local SEO", "JSON-LD", "Vercel"],
+    platforms: ["Website", "Mobile Web", "Vercel"],
+    coverImage: "/assets/covers/priya-makeup-studio.jpg",
+    liveUrl: "https://beautyparlour-lime.vercel.app/",
+    publishedDate: "2026",
+    tags: ["Next.js", "Tailwind CSS", "Local SEO"],
+    badge: "Live Client Site",
+    metricNote:
+      "Live production deployment showcasing 96+ catalogued services, 9 bridal looks, and bilingual studio UX.",
+  },
+  {
     id: "pr-blog-platform",
     slug: "business-blog-content-platform",
     title: "React + Tailwind + Appwrite Blog",
