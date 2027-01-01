@@ -12,6 +12,7 @@ import FeaturedVideo from "@/components/video/FeaturedVideo";
 import VideoLightbox from "@/components/video/VideoLightbox";
 import Marquee from "@/components/ui/Marquee";
 import Reveal from "@/components/ui/Reveal";
+import RadialPortalShowcase from "@/components/sections/RadialPortalShowcase";
 import { profile } from "@/data/profile";
 import { featuredProjects } from "@/data/projects";
 import { featuredVideo } from "@/data/videos";
@@ -39,7 +40,10 @@ export default function Home() {
       {/* 1. Pastel iridescent 3D Hero */}
       <Hero onWatchReel={() => featuredVideo && setActiveVideo(featuredVideo)} />
 
-      {/* 2. Featured Projects & Case Studies (light floating white cards directly beneath Hero, matching mockup) */}
+      {/* 2. Pinned Radial Camera-Tunnel Burst + Center Portal Zoom Showcase (introduces Featured Work) */}
+      <RadialPortalShowcase />
+
+      {/* 3. Featured Projects & Case Studies (light floating white cards directly beneath Showcase) */}
       <section className="relative bg-white py-16 sm:py-20">
         <div className="container-page">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
